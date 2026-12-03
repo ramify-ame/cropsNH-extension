@@ -1,15 +1,24 @@
 package com.ny3a.cropsnhext.crops;
 
+import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
+
 import com.gtnewhorizon.cropsnh.api.CropsNHCrops;
 import com.gtnewhorizon.cropsnh.api.ICropCard;
 import com.gtnewhorizon.cropsnh.farming.mutation.CropMutation;
 import com.gtnewhorizon.cropsnh.farming.registries.CropRegistry;
+import com.gtnewhorizon.cropsnh.farming.requirements.breeding.MachineBreedingCatalystRequirement;
+import com.ny3a.cropsnhext.blocks.CropsNHExtBlocks;
+
+import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
  * Registers all crops of this addon plus their deterministic breeding recipes.
  * Runs after the built-in parents and mutations exist, before machine recipes are generated.
  */
 public class CropExtender {
+
+    private static final int BREEDING_BLOCK_COUNT = 64;
 
     private CropExtender() {}
 
@@ -22,23 +31,40 @@ public class CropExtender {
         ICropCard awakenedDraconium = register(new CropAwakenedDraconium());
         ICropCard bedrockium = register(new CropBedrockium());
 
-        // deterministic machine-only breeding recipes, gated behind existing endgame crops
-        new CropMutation(neutronium, CropsNHCrops.Diareed, CropsNHCrops.Iridine).machineOnly()
-            .register();
-        new CropMutation(draconium, CropsNHCrops.Iridine, CropsNHCrops.Platina).machineOnly()
-            .register();
-        // bedrockium = diareed (diamond sugar cane) x stone lily
-        new CropMutation(bedrockium, CropsNHCrops.Diareed, CropsNHCrops.StoneLily).machineOnly()
-            .register();
-        new CropMutation(cosmicNeutronium, neutronium, CropsNHCrops.Stargatium).machineOnly()
-            .register();
-        new CropMutation(awakenedDraconium, draconium, CropsNHCrops.GodOfThunder).machineOnly()
-            .register();
-        // like the bee breeding line: cosmic neutronium + neutronium -> infinity catalyst
-        new CropMutation(infinityCatalyst, cosmicNeutronium, neutronium).machineOnly()
-            .register();
-        // cosmic neutronium + infinity catalyst -> infinity
-        new CropMutation(infinity, cosmicNeutronium, infinityCatalyst).machineOnly()
+        registerBreeding(neutronium, CropsNHCrops.Diareed, CropsNHCrops.Iridine, blocks("blockNeutronium"));
+        registerBreeding(draconium, CropsNHCrops.Iridine, CropsNHCrops.Platina, blocks("blockDraconium"));
+        registerBreeding(awakenedDraconium, draconium, CropsNHCrops.GodOfThunder, blocks("blockDraconiumAwakened"));
+        registerBreeding(
+            infinityCatalyst,
+            cosmicNeutronium,
+            neutronium,
+            blocks(CropsNHExtBlocks.blockInfinityCatalyst, 0));
+
+        Block avaritiaResource = GameRegistry.findBlock("Avaritia", "Resource_Block");
+        if (avaritiaResource != null) {
+            registerBreeding(cosmicNeutronium, neutronium, CropsNHCrops.Stargatium, blocks(avaritiaResource, 0));
+            registerBreeding(infinity, cosmicNeutronium, infinityCatalyst, blocks(avaritiaResource, 1));
+        }
+
+        Block bedrockiumBlock = GameRegistry.findBlock("ExtraUtilities", "block_bedrockium");
+        if (bedrockiumBlock != null) {
+            registerBreeding(bedrockium, CropsNHCrops.Diareed, CropsNHCrops.StoneLily, blocks(bedrockiumBlock, 0));
+        }
+    }
+
+    private static MachineBreedingCatalystRequirement blocks(String oreDict) {
+        return new MachineBreedingCatalystRequirement().addOreDict(oreDict, BREEDING_BLOCK_COUNT);
+    }
+
+    private static MachineBreedingCatalystRequirement blocks(Block block, int meta) {
+        return new MachineBreedingCatalystRequirement().addItem(new ItemStack(block, BREEDING_BLOCK_COUNT, meta));
+    }
+
+    private static void registerBreeding(ICropCard output, ICropCard parent1, ICropCard parent2,
+        MachineBreedingCatalystRequirement blockCost) {
+        new CropMutation(output, parent1, parent2).machineOnly()
+            .removeExistingSubSoilRequirements()
+            .addRequirement(blockCost)
             .register();
     }
 

@@ -21,7 +21,7 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
     modid = CropsNHExt.MODID,
     name = CropsNHExt.NAME,
     version = CropsNHExt.VERSION,
-    dependencies = "required-after:cropsnh;required-after:gregtech")
+    dependencies = "required-after:cropsnh;required-after:gregtech;after:sciencenotleisure")
 public class CropsNHExt {
 
     public static final String MODID = "cropsnhext";

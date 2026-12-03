@@ -8,6 +8,7 @@ import com.gtnewhorizon.cropsnh.api.CropsNHItemList;
 import com.ny3a.cropsnhext.blocks.CropsNHExtBlocks;
 import com.ny3a.cropsnhext.init.CropsNHExtItems;
 
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
@@ -26,6 +27,9 @@ public final class CropsNHExtRecipes {
         registerLCRRecipes();
         registerCompressorRecipes();
         registerDTPFRecipes();
+        if (Loader.isModLoaded("sciencenotleisure")) {
+            ShallowChemicalCouplingRecipes.register();
+        }
     }
 
     /**
