@@ -6,10 +6,7 @@ import net.minecraft.creativetab.CreativeTabs;
 
 import com.ny3a.cropsnhext.CropsNHExt;
 
-/**
- * Compressed Infinity Catalyst block. Used as the soil block under the
- * Infinity Catalyst crop.
- */
+/** Compressed Infinity Catalyst for growth and machine breeding. */
 public class BlockInfinityCatalyst extends Block {
 
     static final String NAME = "blockInfinityCatalyst";

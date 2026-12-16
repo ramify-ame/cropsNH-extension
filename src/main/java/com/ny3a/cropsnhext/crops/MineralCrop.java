@@ -2,6 +2,7 @@ package com.ny3a.cropsnhext.crops;
 
 import java.awt.Color;
 
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.BiomeDictionary;
 
 import com.gtnewhorizon.cropsnh.api.IPlantRenderShape;
@@ -13,23 +14,29 @@ import com.gtnewhorizon.cropsnh.crops.abstracts.NHCropCard;
 import com.gtnewhorizon.cropsnh.farming.requirements.SubSoilRequirement;
 import com.gtnewhorizon.cropsnh.farming.requirements.growth.MachineOnlyGrowthRequirement;
 import com.ny3a.cropsnhext.CropsNHExt;
-import com.ny3a.cropsnhext.config.CropsNHExtConfig;
-import com.ny3a.cropsnhext.init.CropsNHExtItems;
 
+/** Shared mineral crop behavior with the growth duration fixed at registration. */
 final class MineralCrop extends NHCropCard {
 
-    private final CropType type;
-    private final int growthDuration;
+    private static final MachineOnlyGrowthRequirement MACHINE_ONLY = new MachineOnlyGrowthRequirement();
 
-    MineralCrop(CropType type, SubSoilRequirement subSoil) {
+    final CropType type;
+    private final ISoilList soil;
+    private final int growthDuration;
+    private final String baseTexturePath;
+
+    MineralCrop(CropType type, int growthDuration, ItemStack flower, SubSoilRequirement subSoil) {
         super(type.id, new Color(type.primaryColor), new Color(type.secondaryColor));
         this.type = type;
-        this.growthDuration = CropsNHExtConfig.getGrowthDuration(type);
+        this.soil = type.soil();
+        this.growthDuration = growthDuration;
+        this.baseTexturePath = CropsNHExt.MODID + ":crops/" + internalId + "/";
+
         addLikedBiomes(BiomeDictionary.Type.END, BiomeDictionary.Type.DRY);
-        addDrop(CropsNHExtItems.flowers(type, 1), 10_000);
+        addDrop(flower, 10_000);
         addSubSoilRequirement(subSoil);
-        addGrowthRequirement(new MachineOnlyGrowthRequirement());
-        addDuplicationCatalyst("dust" + type.material.mName, 1);
+        addGrowthRequirement(MACHINE_ONLY);
+        addDuplicationCatalyst("dust" + type.material().mName, 1);
     }
 
     @Override
@@ -49,7 +56,7 @@ final class MineralCrop extends NHCropCard {
 
     @Override
     public ISoilList getSoilTypes() {
-        return type.soil;
+        return soil;
     }
 
     @Override
@@ -79,6 +86,6 @@ final class MineralCrop extends NHCropCard {
 
     @Override
     protected String getBaseTexturePath() {
-        return CropsNHExt.MODID + ":crops/" + internalId + "/";
+        return baseTexturePath;
     }
 }

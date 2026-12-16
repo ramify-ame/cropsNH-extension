@@ -13,7 +13,7 @@ A GTNH addon that adds endgame mineral crops to CropsNH.
 
 | GTNH Version | Mod Version | Status | Download |
 |:------------:|:-----------:|:------:|:---------|
-| **2.9.3** | `1.0.5` | ✅ **Recommended** | [Latest](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.5) |
+| **2.9.3** | `1.0.51` | ✅ **Recommended** | [Latest](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.51) |
 | **2.9.2** | `1.0.41` | ❌ EOL | [1.0.41](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.41) |
 | **2.9.1** | `1.0.3` | ❌ EOL | [1.0.3](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.3) |
 | **2.9.0** | `1.0.2` | ❌ EOL | [1.0.2](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.2) |
@@ -62,7 +62,8 @@ Higher values grow slower. Restart the game to apply.
 ./gradlew build
 ```
 
-Replace the previous version in `mods/` with `build/libs/cropsnhext-1.0.5.jar`.
+Replace the previous version in `mods/` with `build/libs/cropsnhext-1.0.51.jar`.
+When upgrading from [1.0.5](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.5), keep your existing `cropsnhext.cfg` and circuit settings.
 
 ### License
 
@@ -115,7 +116,8 @@ debug {
 ./gradlew build
 ```
 
-用 `build/libs/cropsnhext-1.0.5.jar` 替换 `mods/` 文件夹中的旧版本。
+用 `build/libs/cropsnhext-1.0.51.jar` 替换 `mods/` 文件夹中的旧版本。
+从 [1.0.5](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.5) 升级时，可继续使用原有的 `cropsnhext.cfg` 和配方电路设置。
 
 ### 许可
 

@@ -17,9 +17,10 @@ public final class CropsNHExtItems {
 
     private CropsNHExtItems() {}
 
+    /** Registers flowers in declaration order, with Infinity before Infinity Catalyst. */
     public static void init() {
         for (CropType crop : CropType.values()) {
-            String name = "flower" + Character.toUpperCase(crop.id.charAt(0)) + crop.id.substring(1);
+            String name = crop.flowerName();
             Item flower = new Item().setUnlocalizedName(CropsNHExt.MODID + "." + name)
                 .setTextureName(CropsNHExt.MODID + ":" + name)
                 .setCreativeTab(CreativeTabs.tabMaterials);
