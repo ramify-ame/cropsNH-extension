@@ -2,6 +2,7 @@ package com.ny3a.cropsnhext;
 
 import com.ny3a.cropsnhext.blocks.CropsNHExtBlocks;
 import com.ny3a.cropsnhext.config.CropsNHExtConfig;
+import com.ny3a.cropsnhext.crops.CropExtender;
 import com.ny3a.cropsnhext.init.CropsNHExtItems;
 import com.ny3a.cropsnhext.recipes.CropsNHExtRecipes;
 
@@ -34,6 +35,7 @@ public class CropsNHExt {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        CropExtender.registerTestCrop();
         CropsNHExtRecipes.register();
     }
 }

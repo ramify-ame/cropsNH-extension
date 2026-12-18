@@ -5,6 +5,7 @@ cropsnh_crops.infinityCatalyst=无尽催化剂
 cropsnh_crops.draconium=龙
 cropsnh_crops.awakenedDraconium=觉醒龙
 cropsnh_crops.bedrockium=基岩
+cropsnh_crops.testSeed=测试用
 
 cropsnh_growthReq.subSoil.cropsnhext:neutroniumUnder=需要中子素底土
 cropsnh_growthReq.subSoil.cropsnhext:cosmicNeutroniumUnder=需要宇宙中子素底土
@@ -21,5 +22,6 @@ item.cropsnhext.flowerInfinityCatalyst.name=无尽催化剂花
 item.cropsnhext.flowerDraconium.name=龙花
 item.cropsnhext.flowerAwakenedDraconium.name=觉醒龙花
 item.cropsnhext.flowerBedrockium.name=基岩花
+item.cropsnhext.flowerTest.name=测试用花
 
 tile.cropsnhext.blockInfinityCatalyst.name=无尽催化剂块

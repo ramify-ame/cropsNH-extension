@@ -5,6 +5,7 @@ cropsnh_crops.infinityCatalyst=Infinity Catalyst
 cropsnh_crops.draconium=Draconium
 cropsnh_crops.awakenedDraconium=Awakened Draconium
 cropsnh_crops.bedrockium=Bedrockium
+cropsnh_crops.testSeed=Test
 
 cropsnh_growthReq.subSoil.cropsnhext:neutroniumUnder=Requires Neutronium sub-soil
 cropsnh_growthReq.subSoil.cropsnhext:cosmicNeutroniumUnder=Requires Cosmic Neutronium sub-soil
@@ -21,5 +22,6 @@ item.cropsnhext.flowerInfinityCatalyst.name=Infinity Catalyst Flower
 item.cropsnhext.flowerDraconium.name=Draconium Flower
 item.cropsnhext.flowerAwakenedDraconium.name=Awakened Draconium Flower
 item.cropsnhext.flowerBedrockium.name=Bedrockium Flower
+item.cropsnhext.flowerTest.name=Test Flower
 
 tile.cropsnhext.blockInfinityCatalyst.name=Infinity Catalyst Block

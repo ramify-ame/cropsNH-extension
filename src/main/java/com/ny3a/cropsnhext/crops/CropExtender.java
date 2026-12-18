@@ -56,6 +56,11 @@ public final class CropExtender {
         }
     }
 
+    /** Registers the test crop after CropsNH has generated its machine recipe listings. */
+    public static void registerTestCrop() {
+        CropRegistry.instance.register(new TestCrop(CropsNHExtItems.testFlower()));
+    }
+
     private static MineralCrop registerCard(CropType type) {
         return registerCard(type, null);
     }

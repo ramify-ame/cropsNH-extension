@@ -13,23 +13,33 @@ import cpw.mods.fml.common.registry.GameRegistry;
 
 public final class CropsNHExtItems {
 
+    public static final String TEST_FLOWER_ID = "flowerTest";
     private static final EnumMap<CropType, Item> FLOWERS = new EnumMap<>(CropType.class);
+    private static Item testFlower;
 
     private CropsNHExtItems() {}
 
-    /** Registers flowers in declaration order, with Infinity before Infinity Catalyst. */
+    /** Preserves the mineral flower registration order and appends the test flower. */
     public static void init() {
         for (CropType crop : CropType.values()) {
-            String name = crop.flowerName();
-            Item flower = new Item().setUnlocalizedName(CropsNHExt.MODID + "." + name)
-                .setTextureName(CropsNHExt.MODID + ":" + name)
-                .setCreativeTab(CreativeTabs.tabMaterials);
-            GameRegistry.registerItem(flower, name);
-            FLOWERS.put(crop, flower);
+            FLOWERS.put(crop, registerFlower(crop.flowerName()));
         }
+        testFlower = registerFlower(TEST_FLOWER_ID);
+    }
+
+    private static Item registerFlower(String name) {
+        Item flower = new Item().setUnlocalizedName(CropsNHExt.MODID + "." + name)
+            .setTextureName(CropsNHExt.MODID + ":" + name)
+            .setCreativeTab(CreativeTabs.tabMaterials);
+        GameRegistry.registerItem(flower, name);
+        return flower;
     }
 
     public static ItemStack flowers(CropType crop, int count) {
         return new ItemStack(FLOWERS.get(crop), count);
+    }
+
+    public static ItemStack testFlower() {
+        return new ItemStack(testFlower);
     }
 }

@@ -13,7 +13,7 @@ A GTNH addon that adds endgame mineral crops to CropsNH.
 
 | GTNH Version | Mod Version | Status | Download |
 |:------------:|:-----------:|:------:|:---------|
-| **2.9.3** | `1.0.51` | ✅ **Recommended** | [Latest](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.51) |
+| **2.9.3** | `1.0.52` | ✅ **Recommended** | [Latest](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.52) |
 | **2.9.2** | `1.0.41` | ❌ EOL | [1.0.41](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.41) |
 | **2.9.1** | `1.0.3` | ❌ EOL | [1.0.3](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.3) |
 | **2.9.0** | `1.0.2` | ❌ EOL | [1.0.2](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.2) |
@@ -23,10 +23,14 @@ A GTNH addon that adds endgame mineral crops to CropsNH.
 ### Features
 
 - 7 brand-new endgame crops
-- Configurable growth points
+- Configurable growth points for the seven mineral crops
 - Machine breeding consumes 64 matching blocks per cross
 - Optional GT Not Leisure recipes for the Shallow Chemical Coupling machine
 - Todo: Large Generating Seed Machine
+
+### Test crop
+
+Get Test Seeds (`cropsnh:testSeed`) from the creative inventory. Plant them on crop sticks on farmland to see the four growth stages and harvest a Test Flower (`cropsnhext:flowerTest`). The test crop has no breeding or processing recipes.
 
 ### Requirements
 
@@ -62,8 +66,8 @@ Higher values grow slower. Restart the game to apply.
 ./gradlew build
 ```
 
-Replace the previous version in `mods/` with `build/libs/cropsnhext-1.0.51.jar`.
-When upgrading from [1.0.5](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.5), keep your existing `cropsnhext.cfg` and circuit settings.
+Replace the previous version in `mods/` with `build/libs/cropsnhext-1.0.52.jar`.
+When upgrading from 1.0.51, keep your existing `cropsnhext.cfg` and circuit settings.
 
 ### License
 
@@ -76,10 +80,14 @@ Apache License 2.0
 ### 功能
 
 - 7 个全新终局作物
-- 可配置生长点数
+- 7 种矿物作物可单独配置生长点数
 - 机器杂交每次消耗 64 个对应方块
 - 安装 GT Not Leisure 后可使用浅层化学耦合配方
 - Todo：大型种子生成机
+
+### 测试作物
+
+从创造模式物品栏取出测试用种子（`cropsnh:testSeed`），种在普通耕地上的作物架上，即可观察四个生长阶段并收获测试用花（`cropsnhext:flowerTest`）。测试作物没有杂交配方，测试用花没有加工用途。
 
 
 ### 前置要求
@@ -116,8 +124,8 @@ debug {
 ./gradlew build
 ```
 
-用 `build/libs/cropsnhext-1.0.51.jar` 替换 `mods/` 文件夹中的旧版本。
-从 [1.0.5](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.5) 升级时，可继续使用原有的 `cropsnhext.cfg` 和配方电路设置。
+用 `build/libs/cropsnhext-1.0.52.jar` 替换 `mods/` 文件夹中的旧版本。
+从 1.0.51 升级时，可继续使用原有的 `cropsnhext.cfg` 和配方电路设置。
 
 ### 许可
 
