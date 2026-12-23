@@ -20,6 +20,7 @@ public final class CropsNHExtRecipes {
         List<FlowerRecipe> flowerRecipes = FlowerProcessingRecipes.recipes(dragonHeart != null);
 
         new ChemicalReactorRecipes().register(flowerRecipes, dragonHeart);
+        ResourceFlowerRecipes.register();
         CompressorRecipes.register();
         PlasmaForgeRecipes.register();
         if (Loader.isModLoaded(GTNL_MOD_ID)) {

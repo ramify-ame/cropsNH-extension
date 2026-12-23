@@ -6,6 +6,12 @@ cropsnh_crops.draconium=Draconium
 cropsnh_crops.awakenedDraconium=Awakened Draconium
 cropsnh_crops.bedrockium=Bedrockium
 cropsnh_crops.testSeed=Test
+cropsnh_crops.chrome=Chrome
+cropsnh_crops.arsenic=Arsenic
+cropsnh_crops.gallium=Gallium
+cropsnh_crops.terrasteel=Terrasteel
+cropsnh_crops.gaiaSpirit=Gaia Spirit
+cropsnh_crops.kevlar=Aramid
 
 cropsnh_growthReq.subSoil.cropsnhext:neutroniumUnder=Requires Neutronium sub-soil
 cropsnh_growthReq.subSoil.cropsnhext:cosmicNeutroniumUnder=Requires Cosmic Neutronium sub-soil
@@ -14,6 +20,12 @@ cropsnh_growthReq.subSoil.cropsnhext:infinityCatalystUnder=Requires Infinity Cat
 cropsnh_growthReq.subSoil.cropsnhext:draconiumUnder=Requires Draconium sub-soil
 cropsnh_growthReq.subSoil.cropsnhext:awakenedDraconiumUnder=Requires Awakened Draconium sub-soil
 cropsnh_growthReq.subSoil.cropsnhext:bedrockiumUnder=Requires Bedrockium sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:chromeUnder=Requires a Chrome Block as sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:arsenicUnder=Requires an Arsenic Block as sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:galliumUnder=Requires a Gallium Block as sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:terrasteelUnder=Requires a Terrasteel Block as sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:gaiaSpiritUnder=Requires a Gaia Spirit Frame Box as sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:kevlarUnder=Requires a Kevlar Frame Box as sub-soil
 
 item.cropsnhext.flowerNeutronium.name=Neutronium Flower
 item.cropsnhext.flowerCosmicNeutronium.name=Cosmic Neutronium Flower
@@ -23,5 +35,11 @@ item.cropsnhext.flowerDraconium.name=Draconium Flower
 item.cropsnhext.flowerAwakenedDraconium.name=Awakened Draconium Flower
 item.cropsnhext.flowerBedrockium.name=Bedrockium Flower
 item.cropsnhext.flowerTest.name=Test Flower
+item.cropsnhext.flowerChrome.name=Chrome Flower
+item.cropsnhext.flowerArsenic.name=Arsenic Flower
+item.cropsnhext.flowerGallium.name=Gallium Flower
+item.cropsnhext.flowerTerrasteel.name=Terrasteel Flower
+item.cropsnhext.flowerGaiaSpirit.name=Gaia Spirit Flower
+item.cropsnhext.flowerKevlar.name=Aramid Flower
 
 tile.cropsnhext.blockInfinityCatalyst.name=Infinity Catalyst Block

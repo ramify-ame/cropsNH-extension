@@ -2,7 +2,7 @@
     {
         "modid": "cropsnhext",
         "name": "CropsNH Extension",
-        "description": "Adds seven endgame mineral crops and a test crop for observing growth and harvest in CropsNH.",
+        "description": "Adds thirteen resource crops, seed breeding and flower processing recipes, and a test crop to CropsNH.",
         "version": "${modVersion}",
         "mcversion": "${minecraftVersion}",
         "url": "",

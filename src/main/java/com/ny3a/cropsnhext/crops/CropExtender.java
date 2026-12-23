@@ -1,20 +1,24 @@
 package com.ny3a.cropsnhext.crops;
 
+import static com.ny3a.cropsnhext.crops.CropType.ARSENIC;
 import static com.ny3a.cropsnhext.crops.CropType.AWAKENED_DRACONIUM;
 import static com.ny3a.cropsnhext.crops.CropType.BEDROCKIUM;
+import static com.ny3a.cropsnhext.crops.CropType.CHROME;
 import static com.ny3a.cropsnhext.crops.CropType.COSMIC_NEUTRONIUM;
 import static com.ny3a.cropsnhext.crops.CropType.DRACONIUM;
+import static com.ny3a.cropsnhext.crops.CropType.GAIA_SPIRIT;
+import static com.ny3a.cropsnhext.crops.CropType.GALLIUM;
 import static com.ny3a.cropsnhext.crops.CropType.INFINITY;
 import static com.ny3a.cropsnhext.crops.CropType.INFINITY_CATALYST;
+import static com.ny3a.cropsnhext.crops.CropType.KEVLAR;
 import static com.ny3a.cropsnhext.crops.CropType.NEUTRONIUM;
+import static com.ny3a.cropsnhext.crops.CropType.TERRASTEEL;
 
 import net.minecraft.block.Block;
 
-import com.gtnewhorizon.cropsnh.api.BlockWithMeta;
 import com.gtnewhorizon.cropsnh.api.CropsNHCrops;
+import com.gtnewhorizon.cropsnh.api.ICropCard;
 import com.gtnewhorizon.cropsnh.farming.registries.CropRegistry;
-import com.gtnewhorizon.cropsnh.farming.requirements.SubSoilRequirement;
-import com.ny3a.cropsnhext.CropsNHExt;
 import com.ny3a.cropsnhext.blocks.CropsNHExtBlocks;
 import com.ny3a.cropsnhext.config.CropsNHExtConfig;
 import com.ny3a.cropsnhext.init.CropsNHExtItems;
@@ -22,8 +26,10 @@ import com.ny3a.cropsnhext.init.CropsNHExtItems;
 import cpw.mods.fml.common.registry.GameRegistry;
 import gregtech.api.enums.Mods;
 
-/** Registers crop cards in numeric ID order, then declares their machine crosses. */
+/** Registers crop cards in numeric ID order and declares their parents. */
 public final class CropExtender {
+
+    private static TestCrop testCrop;
 
     private CropExtender() {}
 
@@ -54,11 +60,30 @@ public final class CropExtender {
         if (bedrockiumBlock != null) {
             CropBreeding.withBlock(bedrockium, CropsNHCrops.Diareed, CropsNHCrops.StoneLily, bedrockiumBlock, 0);
         }
+
+        testCrop = new TestCrop(CropsNHExtItems.testFlower());
+        CropRegistry.instance.register(testCrop);
+        registerResourceCrops(infinityCatalyst);
     }
 
-    /** Registers the test crop after CropsNH has generated its machine recipe listings. */
-    public static void registerTestCrop() {
-        CropRegistry.instance.register(new TestCrop(CropsNHExtItems.testFlower()));
+    /** Makes the test seed visible after CropsNH has generated its machine recipe listings. */
+    public static void showTestCrop() {
+        testCrop.showInCreativeTab();
+    }
+
+    private static void registerResourceCrops(MineralCrop infinityCatalyst) {
+        registerCross(CHROME, CropsNHCrops.RedStraw, CropsNHCrops.Rubyne);
+        registerCross(ARSENIC, CropsNHCrops.Galvania, CropsNHCrops.Argentia);
+        registerCross(GALLIUM, CropsNHCrops.Galvania, CropsNHCrops.Thiosulfine);
+        if (Mods.Botania.isModLoaded()) {
+            registerCross(TERRASTEEL, CropsNHCrops.Steeleafranks, CropsNHCrops.MagicalNightshade);
+            registerCross(GAIA_SPIRIT, CropsNHCrops.StarWart, CropsNHCrops.MagicalNightshade);
+        }
+        registerCross(KEVLAR, CropsNHCrops.OilBerry, infinityCatalyst);
+    }
+
+    private static void registerCross(CropType type, ICropCard first, ICropCard second) {
+        CropBreeding.withSubSoil(registerCard(type), first, second);
     }
 
     private static MineralCrop registerCard(CropType type) {
@@ -66,14 +91,12 @@ public final class CropExtender {
     }
 
     private static MineralCrop registerCard(CropType type, Block extraSubSoil) {
-        SubSoilRequirement subSoil = SubSoilRequirement.get(CropsNHExt.MODID + ":" + type.id + "Under")
-            .addMaterial(type.material());
-        if (extraSubSoil != null) {
-            subSoil.addBlock(new BlockWithMeta(extraSubSoil));
-        }
-
         int growthDuration = CropsNHExtConfig.getGrowthDuration(type);
-        MineralCrop crop = new MineralCrop(type, growthDuration, CropsNHExtItems.flowers(type, 1), subSoil);
+        MineralCrop crop = new MineralCrop(
+            type,
+            growthDuration,
+            CropsNHExtItems.flowers(type, 1),
+            CropSubSoils.forCrop(type, extraSubSoil));
         CropRegistry.instance.register(crop);
         return crop;
     }

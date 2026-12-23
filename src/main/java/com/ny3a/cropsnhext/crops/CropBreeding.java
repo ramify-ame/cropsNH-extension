@@ -7,12 +7,21 @@ import com.gtnewhorizon.cropsnh.api.ICropCard;
 import com.gtnewhorizon.cropsnh.farming.mutation.CropMutation;
 import com.gtnewhorizon.cropsnh.farming.requirements.breeding.MachineBreedingCatalystRequirement;
 
-/** Machine crosses consume blocks in place of the growth sub-soil inherited by CropMutation. */
+/** Registers single sub-soil crosses and the original bulk breeding recipes. */
 final class CropBreeding {
 
     private static final int BLOCK_COUNT = 64;
 
     private CropBreeding() {}
+
+    /** CropsNH inherits the field sub-soil and consumes one matching item in the breeder. */
+    static void withSubSoil(MineralCrop child, ICropCard first, ICropCard second) {
+        CropMutation mutation = new CropMutation(child, first, second);
+        if (child.type.cultivation == CropType.Cultivation.INDUSTRIAL) {
+            mutation.machineOnly();
+        }
+        mutation.register();
+    }
 
     static void withMaterial(MineralCrop child, ICropCard first, ICropCard second) {
         String oreName = "block" + child.type.material().mName;

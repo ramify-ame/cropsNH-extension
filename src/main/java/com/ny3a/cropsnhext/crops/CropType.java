@@ -5,11 +5,15 @@ import static com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes.stone;
 import static gregtech.api.enums.VoltageIndex.EV;
 import static gregtech.api.enums.VoltageIndex.IV;
 import static gregtech.api.enums.VoltageIndex.LuV;
+import static gregtech.api.enums.VoltageIndex.MV;
+import static gregtech.api.enums.VoltageIndex.UEV;
 import static gregtech.api.enums.VoltageIndex.UHV;
 import static gregtech.api.enums.VoltageIndex.UV;
 import static gregtech.api.enums.VoltageIndex.ZPM;
 
 import java.util.function.Supplier;
+
+import net.minecraftforge.common.BiomeDictionary.Type;
 
 import com.gtnewhorizon.cropsnh.api.ISoilList;
 
@@ -27,27 +31,68 @@ public enum CropType {
     DRACONIUM("draconium", () -> Materials.Draconium, 20_000, IV, ZPM, () -> stone, 0x6A3AA8, 0xB48CE0),
     AWAKENED_DRACONIUM("awakenedDraconium", () -> Materials.DraconiumAwakened, 20_000, UV, UV, () -> stone, 0xB86BB8,
         0x4A2A4A),
-    BEDROCKIUM("bedrockium", () -> Materials.Bedrockium, 20_000, EV, LuV, () -> stone, 0x6E6E6E, 0x2E2E2E);
+    BEDROCKIUM("bedrockium", () -> Materials.Bedrockium, 20_000, EV, LuV, () -> stone, 0x6E6E6E, 0x2E2E2E),
+    CHROME("chrome", () -> Materials.Chrome, 9, 2_000, MV, MV, () -> stone, 0xF2B4B7, 0xA45F70, Cultivation.FIELD,
+        Type.HOT, Type.MOUNTAIN),
+    ARSENIC("arsenic", () -> Materials.Arsenic, 8, 2_000, MV, MV, () -> stone, 0xF58527, 0x963D19, Cultivation.FIELD,
+        Type.HOT, Type.MOUNTAIN),
+    GALLIUM("gallium", () -> Materials.Gallium, 8, 2_000, MV, MV, () -> stone, 0xA4B5F2, 0x50598C, Cultivation.FIELD,
+        Type.HOT, Type.MOUNTAIN),
+    TERRASTEEL("terrasteel", () -> Materials.Terrasteel, 13, 20_000, EV, EV, () -> stone, 0x76E51D, 0x387310,
+        Cultivation.INDUSTRIAL, Type.MAGICAL, Type.FOREST),
+    GAIA_SPIRIT("gaiaSpirit", () -> Materials.GaiaSpirit, 14, 20_000, UV, LuV, () -> stone, 0x58C4F5, 0x633AAC,
+        Cultivation.INDUSTRIAL, Type.MAGICAL, Type.END),
+    KEVLAR("kevlar", () -> Materials.Kevlar, 15, 20_000, UEV, UEV, () -> end, 0xEED953, 0xA47A1F,
+        Cultivation.INDUSTRIAL, Type.DRY, Type.END);
+
+    enum Cultivation {
+        BULK_BREEDING,
+        FIELD,
+        INDUSTRIAL
+    }
 
     public final String id;
     public final int defaultGrowth;
+    final int tier;
     final int breedingTier;
     final int seedBedTier;
     final int primaryColor;
     final int secondaryColor;
+    final Cultivation cultivation;
+    final Type[] likedBiomes;
     private final Supplier<Materials> material;
     private final Supplier<ISoilList> soil;
 
     CropType(String id, Supplier<Materials> material, int defaultGrowth, int breedingTier, int seedBedTier,
         Supplier<ISoilList> soil, int primaryColor, int secondaryColor) {
+        this(
+            id,
+            material,
+            15,
+            defaultGrowth,
+            breedingTier,
+            seedBedTier,
+            soil,
+            primaryColor,
+            secondaryColor,
+            Cultivation.BULK_BREEDING,
+            Type.END,
+            Type.DRY);
+    }
+
+    CropType(String id, Supplier<Materials> material, int tier, int defaultGrowth, int breedingTier, int seedBedTier,
+        Supplier<ISoilList> soil, int primaryColor, int secondaryColor, Cultivation cultivation, Type... likedBiomes) {
         this.id = id;
         this.material = material;
+        this.tier = tier;
         this.defaultGrowth = defaultGrowth;
         this.breedingTier = breedingTier;
         this.seedBedTier = seedBedTier;
         this.soil = soil;
         this.primaryColor = primaryColor;
         this.secondaryColor = secondaryColor;
+        this.cultivation = cultivation;
+        this.likedBiomes = likedBiomes;
     }
 
     public String flowerName() {

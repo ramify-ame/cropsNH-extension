@@ -3,6 +3,8 @@ package com.ny3a.cropsnhext.crops;
 import static gregtech.api.enums.VoltageIndex.EV;
 import static gregtech.api.enums.VoltageIndex.IV;
 import static gregtech.api.enums.VoltageIndex.LuV;
+import static gregtech.api.enums.VoltageIndex.MV;
+import static gregtech.api.enums.VoltageIndex.UEV;
 import static gregtech.api.enums.VoltageIndex.UHV;
 import static gregtech.api.enums.VoltageIndex.UV;
 import static gregtech.api.enums.VoltageIndex.ZPM;
@@ -10,26 +12,61 @@ import static org.junit.Assert.assertEquals;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.EnumSet;
 
 import javax.imageio.ImageIO;
 
+import net.minecraftforge.common.BiomeDictionary.Type;
+
 import org.junit.Test;
 
+import com.ny3a.cropsnhext.crops.CropType.Cultivation;
 import com.ny3a.cropsnhext.init.CropsNHExtItems;
 
 public class CropDefinitionsTest {
 
     @Test
-    public void mineralFlowersKeepTheirRegistrationOrderAndGrowthSettings() {
+    public void resourceCropsKeepTheirRegistrationOrderGrowthSettingsAndCultivationModes() {
         CropType[] crops = CropType.values();
-        assertEquals(7, crops.length);
-        assertCrop(crops[0], "neutronium", "flowerNeutronium", 20_000, LuV, LuV);
-        assertCrop(crops[1], "cosmicNeutronium", "flowerCosmicNeutronium", 200_000, UV, UV);
-        assertCrop(crops[2], "infinity", "flowerInfinity", 200_000, UHV, UHV);
-        assertCrop(crops[3], "infinityCatalyst", "flowerInfinityCatalyst", 20_000, UV, UV);
-        assertCrop(crops[4], "draconium", "flowerDraconium", 20_000, IV, ZPM);
-        assertCrop(crops[5], "awakenedDraconium", "flowerAwakenedDraconium", 20_000, UV, UV);
-        assertCrop(crops[6], "bedrockium", "flowerBedrockium", 20_000, EV, LuV);
+        assertEquals(13, crops.length);
+        assertCrop(crops[0], "neutronium", "flowerNeutronium", 15, 20_000, LuV, LuV);
+        assertCrop(crops[1], "cosmicNeutronium", "flowerCosmicNeutronium", 15, 200_000, UV, UV);
+        assertCrop(crops[2], "infinity", "flowerInfinity", 15, 200_000, UHV, UHV);
+        assertCrop(crops[3], "infinityCatalyst", "flowerInfinityCatalyst", 15, 20_000, UV, UV);
+        assertCrop(crops[4], "draconium", "flowerDraconium", 15, 20_000, IV, ZPM);
+        assertCrop(crops[5], "awakenedDraconium", "flowerAwakenedDraconium", 15, 20_000, UV, UV);
+        assertCrop(crops[6], "bedrockium", "flowerBedrockium", 15, 20_000, EV, LuV);
+        assertCrop(crops[7], "chrome", "flowerChrome", 9, 2_000, MV, MV);
+        assertCrop(crops[8], "arsenic", "flowerArsenic", 8, 2_000, MV, MV);
+        assertCrop(crops[9], "gallium", "flowerGallium", 8, 2_000, MV, MV);
+        assertCrop(crops[10], "terrasteel", "flowerTerrasteel", 13, 20_000, EV, EV);
+        assertCrop(crops[11], "gaiaSpirit", "flowerGaiaSpirit", 14, 20_000, UV, LuV);
+        assertCrop(crops[12], "kevlar", "flowerKevlar", 15, 20_000, UEV, UEV);
+
+        assertEquals(EnumSet.range(CropType.NEUTRONIUM, CropType.BEDROCKIUM), cropsWith(Cultivation.BULK_BREEDING));
+        assertEquals(EnumSet.of(CropType.CHROME, CropType.ARSENIC, CropType.GALLIUM), cropsWith(Cultivation.FIELD));
+        assertEquals(
+            EnumSet.of(CropType.TERRASTEEL, CropType.GAIA_SPIRIT, CropType.KEVLAR),
+            cropsWith(Cultivation.INDUSTRIAL));
+
+        assertBiomes(cropsWith(Cultivation.BULK_BREEDING), Type.END, Type.DRY);
+        assertBiomes(cropsWith(Cultivation.FIELD), Type.HOT, Type.MOUNTAIN);
+        assertBiomes(EnumSet.of(CropType.TERRASTEEL), Type.MAGICAL, Type.FOREST);
+        assertBiomes(EnumSet.of(CropType.GAIA_SPIRIT), Type.MAGICAL, Type.END);
+        assertBiomes(EnumSet.of(CropType.KEVLAR), Type.DRY, Type.END);
+    }
+
+    private static void assertBiomes(EnumSet<CropType> crops, Type first, Type second) {
+        for (CropType crop : crops) {
+            assertEquals(crop.id, EnumSet.of(first, second), EnumSet.copyOf(Arrays.asList(crop.likedBiomes)));
+        }
+    }
+
+    private static EnumSet<CropType> cropsWith(Cultivation cultivation) {
+        EnumSet<CropType> result = EnumSet.allOf(CropType.class);
+        result.removeIf(crop -> crop.cultivation != cultivation);
+        return result;
     }
 
     @Test
@@ -54,10 +91,11 @@ public class CropDefinitionsTest {
         assertEquals(path, 16, sprite.getHeight());
     }
 
-    private static void assertCrop(CropType crop, String id, String flower, int growth, int breedingTier,
+    private static void assertCrop(CropType crop, String id, String flower, int tier, int growth, int breedingTier,
         int seedBedTier) {
         assertEquals(id, crop.id);
         assertEquals(flower, crop.flowerName());
+        assertEquals(id, tier, crop.tier);
         assertEquals(id, growth, crop.defaultGrowth);
         assertEquals(id, breedingTier, crop.breedingTier);
         assertEquals(id, seedBedTier, crop.seedBedTier);

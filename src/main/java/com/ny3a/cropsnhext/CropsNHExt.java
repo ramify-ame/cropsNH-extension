@@ -35,7 +35,7 @@ public class CropsNHExt {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        CropExtender.registerTestCrop();
+        CropExtender.showTestCrop();
         CropsNHExtRecipes.register();
     }
 }
