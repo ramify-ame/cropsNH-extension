@@ -1,21 +1,15 @@
 package com.ny3a.cropsnhext.recipes;
 
-import static com.ny3a.cropsnhext.crops.CropType.ARSENIC;
-import static com.ny3a.cropsnhext.crops.CropType.CHROME;
 import static com.ny3a.cropsnhext.crops.CropType.GAIA_SPIRIT;
-import static com.ny3a.cropsnhext.crops.CropType.GALLIUM;
 import static com.ny3a.cropsnhext.crops.CropType.KEVLAR;
 import static com.ny3a.cropsnhext.crops.CropType.TERRASTEEL;
-import static com.ny3a.cropsnhext.init.CropsNHExtItems.flowers;
-import static com.ny3a.cropsnhext.recipes.FlowerRecipe.FLOWERS_PER_BATCH;
+import static com.ny3a.cropsnhext.recipes.FlowerBatch.NOT_CONSUMED;
 import static gregtech.api.enums.TierEU.RECIPE_IV;
-import static gregtech.api.enums.TierEU.RECIPE_MV;
 import static gregtech.api.enums.TierEU.RECIPE_UIV;
 import static gregtech.api.enums.TierEU.RECIPE_UV;
 import static gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes;
 import static gregtech.api.util.GTRecipeBuilder.INGOTS;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
-import static gregtech.api.util.GTRecipeConstants.UniversalChemical;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -29,44 +23,40 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
 import gregtech.api.util.GTRecipeBuilder;
 
-/** Chemical reactor recipes for field crops, Botania resources and aramid. */
-final class ResourceFlowerRecipes {
+/** Processes industrial flowers exclusively in the large chemical reactor. */
+final class IndustrialFlowerRecipes {
 
     private static final int TERRASTEEL_NUGGET = 18;
     private static final int GAIA_SPIRIT_ITEM = 5;
-    private static final int NOT_CONSUMED = 0;
 
-    private ResourceFlowerRecipes() {}
+    private IndustrialFlowerRecipes() {}
 
     static void register() {
-        addDust(CHROME);
-        addDust(ARSENIC);
-        addDust(GALLIUM);
-        if (TERRASTEEL.isEnabled()) {
-            addBotaniaRecipes();
-        }
+        addBotaniaRecipes();
         addAramidRecipes();
     }
 
-    private static void addDust(CropType crop) {
-        GTValues.RA.stdBuilder()
-            .itemInputs(flowers(crop, FLOWERS_PER_BATCH))
-            .itemOutputs(
-                crop.material()
-                    .getDust(8))
-            .duration(10 * SECONDS)
-            .eut(RECIPE_MV)
-            .addTo(UniversalChemical);
+    private static void addBotaniaRecipes() {
+        boolean terrasteel = TERRASTEEL.isEnabled();
+        boolean gaiaSpirit = GAIA_SPIRIT.isEnabled();
+        if (!terrasteel && !gaiaSpirit) {
+            return;
+        }
+
+        Item resource = GameRegistry.findItem(Mods.ModIDs.BOTANIA, "manaResource");
+        if (terrasteel) {
+            acidBatch(TERRASTEEL, RECIPE_IV, 10).itemOutputs(new ItemStack(resource, 9, TERRASTEEL_NUGGET))
+                .addTo(multiblockChemicalReactorRecipes);
+        }
+        if (gaiaSpirit) {
+            addGaiaSpirit(resource);
+        }
     }
 
-    private static void addBotaniaRecipes() {
-        Item resource = GameRegistry.findItem(Mods.ModIDs.BOTANIA, "manaResource");
-        acidBatch(TERRASTEEL, RECIPE_IV, 10).itemOutputs(new ItemStack(resource, 9, TERRASTEEL_NUGGET))
-            .addTo(multiblockChemicalReactorRecipes);
-
+    private static void addGaiaSpirit(Item resource) {
         ItemStack frame = new ItemStack(GregTechAPI.sBlockFrames, NOT_CONSUMED, Materials.GaiaSpirit.mMetaItemSubID);
         GTValues.RA.stdBuilder()
-            .itemInputs(flowers(GAIA_SPIRIT, FLOWERS_PER_BATCH), frame)
+            .itemInputs(FlowerBatch.flowers(GAIA_SPIRIT), frame)
             .fluidInputs(Materials.Terrasteel.getMolten(2 * INGOTS))
             .itemOutputs(new ItemStack(resource, 2, GAIA_SPIRIT_ITEM))
             .duration(20 * SECONDS)
@@ -84,10 +74,7 @@ final class ResourceFlowerRecipes {
     }
 
     private static GTRecipeBuilder acidBatch(CropType crop, long voltage, int seconds) {
-        return GTValues.RA.stdBuilder()
-            .itemInputs(flowers(crop, FLOWERS_PER_BATCH))
-            .fluidInputs(Materials.PhthalicAcid.getFluid(2_000))
-            .duration(seconds * SECONDS)
-            .eut(voltage);
+        return FlowerBatch.recipe(crop, voltage, seconds)
+            .fluidInputs(Materials.PhthalicAcid.getFluid(2_000));
     }
 }

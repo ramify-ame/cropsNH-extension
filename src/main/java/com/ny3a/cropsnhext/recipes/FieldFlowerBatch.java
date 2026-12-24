@@ -42,6 +42,6 @@ enum FieldFlowerBatch {
     }
 
     int circuit(int variant) {
-        return variants == 1 ? FlowerRecipe.NO_CIRCUIT : variant + 1;
+        return variants == 1 ? FlowerBatch.NO_CIRCUIT : variant + 1;
     }
 }

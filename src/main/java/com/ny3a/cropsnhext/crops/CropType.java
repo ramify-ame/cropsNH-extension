@@ -33,12 +33,9 @@ public enum CropType {
     AWAKENED_DRACONIUM("awakenedDraconium", () -> Materials.DraconiumAwakened, 20_000, UV, UV, () -> stone, 0xB86BB8,
         0x4A2A4A),
     BEDROCKIUM("bedrockium", () -> Materials.Bedrockium, 20_000, EV, LuV, () -> stone, 0x6E6E6E, 0x2E2E2E),
-    CHROME("chrome", () -> Materials.Chrome, 9, 2_000, MV, MV, () -> stone, 0xF2B4B7, 0xA45F70, Cultivation.FIELD,
-        Type.HOT, Type.MOUNTAIN),
-    ARSENIC("arsenic", () -> Materials.Arsenic, 8, 2_000, MV, MV, () -> stone, 0xF58527, 0x963D19, Cultivation.FIELD,
-        Type.HOT, Type.MOUNTAIN),
-    GALLIUM("gallium", () -> Materials.Gallium, 8, 2_000, MV, MV, () -> stone, 0xA4B5F2, 0x50598C, Cultivation.FIELD,
-        Type.HOT, Type.MOUNTAIN),
+    CHROME("chrome", () -> Materials.Chrome, 9, 2_000, 0xF2B4B7, 0xA45F70, Type.HOT, Type.MOUNTAIN),
+    ARSENIC("arsenic", () -> Materials.Arsenic, 8, 2_000, 0xF58527, 0x963D19, Type.HOT, Type.MOUNTAIN),
+    GALLIUM("gallium", () -> Materials.Gallium, 8, 2_000, 0xA4B5F2, 0x50598C, Type.HOT, Type.MOUNTAIN),
     TERRASTEEL("terrasteel", () -> Materials.Terrasteel, 13, 20_000, EV, EV, () -> stone, 0x76E51D, 0x387310,
         Cultivation.INDUSTRIAL, Type.MAGICAL, Type.FOREST),
     GAIA_SPIRIT("gaiaSpirit", () -> Materials.GaiaSpirit, 14, 20_000, UV, LuV, () -> stone, 0x58C4F5, 0x633AAC,
@@ -48,14 +45,7 @@ public enum CropType {
     PRISMATIC("prismatic", 6, 1_200, 0xF9578A, 0x4DB9FF, Type.MAGICAL, Type.LUSH),
     KNOWLEDGE("knowledge", 8, 2_000, 0xE8B879, 0x924337, Type.MAGICAL, Type.WET),
     MYSTIC_ESSENCE("mysticEssence", 7, 1_600, 0x53E9B9, 0x44449F, Type.MAGICAL, Type.FOREST),
-    MANYULLYN("manyullyn", () -> Materials.Manyullyn, 8, 2_000, MV, MV, () -> stone, 0x973EED, 0xEBC1FF,
-        Cultivation.FIELD, Type.HOT, Type.NETHER);
-
-    enum Cultivation {
-        BULK_BREEDING,
-        FIELD,
-        INDUSTRIAL
-    }
+    MANYULLYN("manyullyn", () -> Materials.Manyullyn, 8, 2_000, 0x973EED, 0xEBC1FF, Type.HOT, Type.NETHER);
 
     public final String id;
     public final int defaultGrowth;
@@ -70,9 +60,15 @@ public enum CropType {
     private final Supplier<ISoilList> soil;
 
     CropType(String id, int tier, int defaultGrowth, int primaryColor, int secondaryColor, Type... likedBiomes) {
+        this(id, null, tier, defaultGrowth, primaryColor, secondaryColor, likedBiomes);
+    }
+
+    /** Field crops use stone soil and MV breeding and seed beds regardless of their processing voltage. */
+    CropType(String id, Supplier<Materials> material, int tier, int defaultGrowth, int primaryColor, int secondaryColor,
+        Type... likedBiomes) {
         this(
             id,
-            null,
+            material,
             tier,
             defaultGrowth,
             MV,

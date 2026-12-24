@@ -34,7 +34,7 @@ public class FlowerProcessingRecipesTest {
         ChemicalReactorRecipes reactor = new ChemicalReactorRecipes();
         ShallowChemicalCouplingRecipes coupling = new ShallowChemicalCouplingRecipes();
 
-        assertEquals(4, FlowerRecipe.FLOWERS_PER_BATCH);
+        assertEquals(4, FlowerBatch.FLOWERS_PER_BATCH);
         assertArrayEquals(
             new CropType[] { NEUTRONIUM, NEUTRONIUM, COSMIC_NEUTRONIUM, COSMIC_NEUTRONIUM, INFINITY_CATALYST,
                 INFINITY_CATALYST, DRACONIUM, DRACONIUM, AWAKENED_DRACONIUM, AWAKENED_DRACONIUM, BEDROCKIUM },

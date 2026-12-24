@@ -21,7 +21,6 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 
 import org.junit.Test;
 
-import com.ny3a.cropsnhext.crops.CropType.Cultivation;
 import com.ny3a.cropsnhext.init.CropsNHExtItems;
 
 public class CropDefinitionsTest {
@@ -48,6 +47,14 @@ public class CropDefinitionsTest {
         assertCrop(crops[15], "mysticEssence", "flowerMysticEssence", 7, 1_600, MV, MV);
         assertCrop(crops[16], "manyullyn", "flowerManyullyn", 8, 2_000, MV, MV);
 
+        EnumSet<CropType> withoutMaterial = EnumSet.allOf(CropType.class);
+        withoutMaterial.removeIf(CropType::hasMaterial);
+        assertEquals(EnumSet.of(CropType.PRISMATIC, CropType.KNOWLEDGE, CropType.MYSTIC_ESSENCE), withoutMaterial);
+        assertCultivationModes();
+        assertLikedBiomes();
+    }
+
+    private static void assertCultivationModes() {
         assertEquals(EnumSet.range(CropType.NEUTRONIUM, CropType.BEDROCKIUM), cropsWith(Cultivation.BULK_BREEDING));
         assertEquals(
             EnumSet.of(
@@ -62,7 +69,9 @@ public class CropDefinitionsTest {
         assertEquals(
             EnumSet.of(CropType.TERRASTEEL, CropType.GAIA_SPIRIT, CropType.KEVLAR),
             cropsWith(Cultivation.INDUSTRIAL));
+    }
 
+    private static void assertLikedBiomes() {
         assertBiomes(cropsWith(Cultivation.BULK_BREEDING), Type.END, Type.DRY);
         assertBiomes(EnumSet.range(CropType.CHROME, CropType.GALLIUM), Type.HOT, Type.MOUNTAIN);
         assertBiomes(EnumSet.of(CropType.TERRASTEEL), Type.MAGICAL, Type.FOREST);

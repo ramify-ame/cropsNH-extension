@@ -16,7 +16,7 @@ final class CropSubSoils {
 
     private CropSubSoils() {}
 
-    static SubSoilRequirement forCrop(CropType type, Block extraBlock) {
+    static SubSoilRequirement forCrop(CropType type) {
         SubSoilRequirement soil = SubSoilRequirement.get(CropsNHExt.MODID + ":" + type.id + "Under");
         switch (type) {
             case CHROME:
@@ -37,12 +37,16 @@ final class CropSubSoils {
             case MANYULLYN:
                 return soil.addBlock(block(Mods.ModIDs.TINKER_CONSTRUCT, "MetalBlock", 2));
             default:
-                soil.addMaterial(type.material());
-                if (extraBlock != null) {
-                    soil.addBlock(new BlockWithMeta(extraBlock));
-                }
-                return soil;
+                return soil.addMaterial(type.material());
         }
+    }
+
+    static SubSoilRequirement withExtraBlock(CropType type, Block extraBlock) {
+        SubSoilRequirement soil = forCrop(type);
+        if (extraBlock != null) {
+            soil.addBlock(new BlockWithMeta(extraBlock));
+        }
+        return soil;
     }
 
     private static BlockWithMeta block(String modId, String name, int meta) {

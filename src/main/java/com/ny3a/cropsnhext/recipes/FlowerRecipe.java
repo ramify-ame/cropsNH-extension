@@ -1,6 +1,7 @@
 package com.ny3a.cropsnhext.recipes;
 
-import static com.ny3a.cropsnhext.init.CropsNHExtItems.flowers;
+import static com.ny3a.cropsnhext.recipes.FlowerBatch.NOT_CONSUMED;
+import static com.ny3a.cropsnhext.recipes.FlowerBatch.NO_CIRCUIT;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
@@ -15,10 +16,6 @@ import gregtech.api.util.GTRecipeBuilder;
 
 /** One circuit selection. Each machine receives fresh inputs and outputs. */
 final class FlowerRecipe {
-
-    static final int FLOWERS_PER_BATCH = 4;
-    static final int NO_CIRCUIT = 0;
-    private static final int NOT_CONSUMED = 0;
 
     enum Process {
         DUST,
@@ -57,7 +54,7 @@ final class FlowerRecipe {
     }
 
     private ItemStack[] inputs(Item dragonHeart) {
-        ItemStack batch = flowers(crop, FLOWERS_PER_BATCH);
+        ItemStack batch = FlowerBatch.flowers(crop);
         switch (process) {
             case SPACE_FLOWER_BOOST:
                 return new ItemStack[] { batch, CropsNHItemList.spaceFlower.get(1) };

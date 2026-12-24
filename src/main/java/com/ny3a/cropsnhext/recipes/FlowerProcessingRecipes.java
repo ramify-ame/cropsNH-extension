@@ -6,7 +6,7 @@ import static com.ny3a.cropsnhext.crops.CropType.COSMIC_NEUTRONIUM;
 import static com.ny3a.cropsnhext.crops.CropType.DRACONIUM;
 import static com.ny3a.cropsnhext.crops.CropType.INFINITY_CATALYST;
 import static com.ny3a.cropsnhext.crops.CropType.NEUTRONIUM;
-import static com.ny3a.cropsnhext.recipes.FlowerRecipe.NO_CIRCUIT;
+import static com.ny3a.cropsnhext.recipes.FlowerBatch.NO_CIRCUIT;
 import static com.ny3a.cropsnhext.recipes.FlowerRecipe.Process.DRAGON_EGG_BOOST;
 import static com.ny3a.cropsnhext.recipes.FlowerRecipe.Process.DRAGON_HEART_BOOST;
 import static com.ny3a.cropsnhext.recipes.FlowerRecipe.Process.DUST;

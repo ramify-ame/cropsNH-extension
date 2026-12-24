@@ -18,12 +18,14 @@ final class CropBreeding {
 
     private CropBreeding() {}
 
-    /** The breeder consumes one sub-soil block and any additional machine catalyst. */
-    static void withSubSoil(MineralCrop child, ICropCard first, ICropCard second) {
+    private static CropMutation cross(MineralCrop child, ICropCard first, ICropCard second) {
         CropMutation mutation = new CropMutation(child, first, second);
-        if (child.type.cultivation == CropType.Cultivation.INDUSTRIAL) {
-            mutation.machineOnly();
-        }
+        return child.type.cultivation.requiresMachine() ? mutation.machineOnly() : mutation;
+    }
+
+    /** The breeder inherits one sub-soil block and consumes an extra fragment for Knowledge. */
+    static void withSubSoil(MineralCrop child, ICropCard first, ICropCard second) {
+        CropMutation mutation = cross(child, first, second);
         if (child.type == CropType.KNOWLEDGE) {
             ItemStack fragment = new ItemStack(
                 GameRegistry.findItem(Mods.ModIDs.THAUMCRAFT, "ItemResource"),
@@ -36,18 +38,19 @@ final class CropBreeding {
 
     static void withMaterial(MineralCrop child, ICropCard first, ICropCard second) {
         String oreName = "block" + child.type.material().mName;
-        register(child, first, second, new MachineBreedingCatalystRequirement().addOreDict(oreName, BLOCK_COUNT));
+        registerBulk(
+            cross(child, first, second),
+            new MachineBreedingCatalystRequirement().addOreDict(oreName, BLOCK_COUNT));
     }
 
-    static void withBlock(ICropCard child, ICropCard first, ICropCard second, Block block, int meta) {
+    static void withBlock(MineralCrop child, ICropCard first, ICropCard second, Block block, int meta) {
         ItemStack stack = new ItemStack(block, BLOCK_COUNT, meta);
-        register(child, first, second, new MachineBreedingCatalystRequirement().addItem(stack));
+        registerBulk(cross(child, first, second), new MachineBreedingCatalystRequirement().addItem(stack));
     }
 
-    private static void register(ICropCard child, ICropCard first, ICropCard second,
-        MachineBreedingCatalystRequirement cost) {
-        new CropMutation(child, first, second).machineOnly()
-            .removeExistingSubSoilRequirements()
+    /** Bulk crosses replace the inherited block cost while leaving the crop's growth requirement intact. */
+    private static void registerBulk(CropMutation mutation, MachineBreedingCatalystRequirement cost) {
+        mutation.removeExistingSubSoilRequirements()
             .addRequirement(cost)
             .register();
     }
