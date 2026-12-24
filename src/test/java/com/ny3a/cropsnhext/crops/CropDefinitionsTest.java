@@ -28,7 +28,7 @@ public class CropDefinitionsTest {
     @Test
     public void resourceCropsKeepTheirRegistrationOrderGrowthSettingsAndCultivationModes() {
         CropType[] crops = CropType.values();
-        assertEquals(17, crops.length);
+        assertEquals(24, crops.length);
         assertCrop(crops[0], "neutronium", "flowerNeutronium", 15, 20_000, LuV, LuV);
         assertCrop(crops[1], "cosmicNeutronium", "flowerCosmicNeutronium", 15, 200_000, UV, UV);
         assertCrop(crops[2], "infinity", "flowerInfinity", 15, 200_000, UHV, UHV);
@@ -46,26 +46,28 @@ public class CropDefinitionsTest {
         assertCrop(crops[14], "knowledge", "flowerKnowledge", 8, 2_000, MV, MV);
         assertCrop(crops[15], "mysticEssence", "flowerMysticEssence", 7, 1_600, MV, MV);
         assertCrop(crops[16], "manyullyn", "flowerManyullyn", 8, 2_000, MV, MV);
+        assertCrop(crops[17], "enrichedFertilizer", "flowerEnrichedFertilizer", 8, 2_000, MV, MV);
+        assertCrop(crops[18], "fluix", "flowerFluix", 8, 2_000, MV, MV);
+        assertCrop(crops[19], "certusQuartz", "flowerCertusQuartz", 8, 2_000, MV, MV);
+        assertCrop(crops[20], "redAlloy", "flowerRedAlloy", 7, 1_600, MV, MV);
+        assertCrop(crops[21], "redstoneAlloy", "flowerRedstoneAlloy", 8, 2_000, MV, MV);
+        assertCrop(crops[22], "energeticAlloy", "flowerEnergeticAlloy", 9, 2_400, MV, MV);
+        assertCrop(crops[23], "vibrantAlloy", "flowerVibrantAlloy", 10, 3_200, MV, MV);
 
         EnumSet<CropType> withoutMaterial = EnumSet.allOf(CropType.class);
         withoutMaterial.removeIf(CropType::hasMaterial);
-        assertEquals(EnumSet.of(CropType.PRISMATIC, CropType.KNOWLEDGE, CropType.MYSTIC_ESSENCE), withoutMaterial);
+        assertEquals(
+            EnumSet.of(CropType.PRISMATIC, CropType.KNOWLEDGE, CropType.MYSTIC_ESSENCE, CropType.ENRICHED_FERTILIZER),
+            withoutMaterial);
         assertCultivationModes();
         assertLikedBiomes();
     }
 
     private static void assertCultivationModes() {
         assertEquals(EnumSet.range(CropType.NEUTRONIUM, CropType.BEDROCKIUM), cropsWith(Cultivation.BULK_BREEDING));
-        assertEquals(
-            EnumSet.of(
-                CropType.CHROME,
-                CropType.ARSENIC,
-                CropType.GALLIUM,
-                CropType.PRISMATIC,
-                CropType.KNOWLEDGE,
-                CropType.MYSTIC_ESSENCE,
-                CropType.MANYULLYN),
-            cropsWith(Cultivation.FIELD));
+        EnumSet<CropType> fieldCrops = EnumSet.range(CropType.CHROME, CropType.GALLIUM);
+        fieldCrops.addAll(EnumSet.range(CropType.PRISMATIC, CropType.VIBRANT_ALLOY));
+        assertEquals(fieldCrops, cropsWith(Cultivation.FIELD));
         assertEquals(
             EnumSet.of(CropType.TERRASTEEL, CropType.GAIA_SPIRIT, CropType.KEVLAR),
             cropsWith(Cultivation.INDUSTRIAL));
@@ -81,6 +83,13 @@ public class CropDefinitionsTest {
         assertBiomes(EnumSet.of(CropType.KNOWLEDGE), Type.MAGICAL, Type.WET);
         assertBiomes(EnumSet.of(CropType.MYSTIC_ESSENCE), Type.MAGICAL, Type.FOREST);
         assertBiomes(EnumSet.of(CropType.MANYULLYN), Type.HOT, Type.NETHER);
+        assertBiomes(EnumSet.of(CropType.ENRICHED_FERTILIZER), Type.WET, Type.SWAMP);
+        assertBiomes(EnumSet.of(CropType.FLUIX), Type.HOT, Type.SANDY);
+        assertBiomes(EnumSet.of(CropType.CERTUS_QUARTZ), Type.DRY, Type.SANDY);
+        assertBiomes(EnumSet.of(CropType.RED_ALLOY), Type.PLAINS, Type.LUSH);
+        assertBiomes(EnumSet.of(CropType.REDSTONE_ALLOY), Type.PLAINS, Type.HOT);
+        assertBiomes(EnumSet.of(CropType.ENERGETIC_ALLOY), Type.HOT, Type.NETHER);
+        assertBiomes(EnumSet.of(CropType.VIBRANT_ALLOY), Type.END, Type.HOT);
     }
 
     private static void assertBiomes(EnumSet<CropType> crops, Type first, Type second) {

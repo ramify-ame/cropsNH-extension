@@ -13,7 +13,7 @@ A GTNH addon that adds resource crops to CropsNH.
 
 | GTNH Version | Mod Version | Status | Download |
 |:------------:|:-----------:|:------:|:---------|
-| **2.9.3** | `1.0.54` | ✅ **Recommended** | [Latest](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.54) |
+| **2.9.3** | `1.0.56` | ✅ **Recommended** | [Latest](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.56) |
 | **2.9.2** | `1.0.41` | ❌ EOL | [1.0.41](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.41) |
 | **2.9.1** | `1.0.3` | ❌ EOL | [1.0.3](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.3) |
 | **2.9.0** | `1.0.2` | ❌ EOL | [1.0.2](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.2) |
@@ -22,7 +22,7 @@ A GTNH addon that adds resource crops to CropsNH.
 
 ### Features
 
-- 17 resource crops with configurable growth points
+- Up to 24 resource crops with configurable growth points
 - The original seven crops still require 64 matching blocks in the Crop Breeder.
 - Optional GT Not Leisure recipes for the Shallow Chemical Coupling machine
 - Todo: Large Generating Seed Machine
@@ -61,6 +61,13 @@ debug {
     I:knowledge=2000
     I:mysticEssence=1600
     I:manyullyn=2000
+    I:enrichedFertilizer=2000
+    I:fluix=2000
+    I:certusQuartz=2000
+    I:redAlloy=1600
+    I:redstoneAlloy=2000
+    I:energeticAlloy=2400
+    I:vibrantAlloy=3200
 }
 ```
 
@@ -72,7 +79,7 @@ Higher values grow slower. Restart the game to apply.
 ./gradlew build
 ```
 
-Replace the previous version in `mods/` with `build/libs/cropsnhext-1.0.54.jar`.
+Replace the previous version in `mods/` with `build/libs/cropsnhext-1.0.56.jar`.
 
 ### License
 
@@ -84,7 +91,7 @@ Apache License 2.0
 
 ### 功能
 
-- 17 种资源作物均可单独配置生长点数
+- 联动模组齐全时共有 24 种资源作物，均可单独配置生长点数
 - 原有七种作物在培育机中仍每次消耗 64 个对应方块
 - 安装 GT Not Leisure 后可使用浅层化学耦合配方
 - Todo：大型种子生成机
@@ -123,6 +130,13 @@ debug {
     I:knowledge=2000
     I:mysticEssence=1600
     I:manyullyn=2000
+    I:enrichedFertilizer=2000
+    I:fluix=2000
+    I:certusQuartz=2000
+    I:redAlloy=1600
+    I:redstoneAlloy=2000
+    I:energeticAlloy=2400
+    I:vibrantAlloy=3200
 }
 ```
 
@@ -134,7 +148,7 @@ debug {
 ./gradlew build
 ```
 
-用 `build/libs/cropsnhext-1.0.54.jar` 替换 `mods/` 文件夹中的旧版本。
+用 `build/libs/cropsnhext-1.0.56.jar` 替换 `mods/` 文件夹中的旧版本。
 
 ### 许可
 

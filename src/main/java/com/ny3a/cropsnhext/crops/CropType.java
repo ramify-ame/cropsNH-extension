@@ -1,6 +1,7 @@
 package com.ny3a.cropsnhext.crops;
 
 import static com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes.end;
+import static com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes.farmland;
 import static com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes.stone;
 import static gregtech.api.enums.VoltageIndex.EV;
 import static gregtech.api.enums.VoltageIndex.IV;
@@ -45,7 +46,16 @@ public enum CropType {
     PRISMATIC("prismatic", 6, 1_200, 0xF9578A, 0x4DB9FF, Type.MAGICAL, Type.LUSH),
     KNOWLEDGE("knowledge", 8, 2_000, 0xE8B879, 0x924337, Type.MAGICAL, Type.WET),
     MYSTIC_ESSENCE("mysticEssence", 7, 1_600, 0x53E9B9, 0x44449F, Type.MAGICAL, Type.FOREST),
-    MANYULLYN("manyullyn", () -> Materials.Manyullyn, 8, 2_000, 0x973EED, 0xEBC1FF, Type.HOT, Type.NETHER);
+    MANYULLYN("manyullyn", () -> Materials.Manyullyn, 8, 2_000, 0x973EED, 0xEBC1FF, Type.HOT, Type.NETHER),
+    ENRICHED_FERTILIZER("enrichedFertilizer", null, 8, 2_000, MV, MV, () -> farmland, 0x31E52B, 0x167346,
+        Cultivation.FIELD, Type.WET, Type.SWAMP),
+    FLUIX("fluix", () -> Materials.Fluix, 8, 2_000, 0x9261D5, 0xF58BDF, Type.HOT, Type.SANDY),
+    CERTUS_QUARTZ("certusQuartz", () -> Materials.CertusQuartz, 8, 2_000, 0x9CD9FF, 0x4A7FA7, Type.DRY, Type.SANDY),
+    RED_ALLOY("redAlloy", () -> Materials.RedAlloy, 7, 1_600, 0xD41825, 0x82152D, Type.PLAINS, Type.LUSH),
+    REDSTONE_ALLOY("redstoneAlloy", () -> Materials.RedstoneAlloy, 8, 2_000, 0xFF4836, 0xFFAF84, Type.PLAINS, Type.HOT),
+    ENERGETIC_ALLOY("energeticAlloy", () -> Materials.EnergeticAlloy, 9, 2_400, 0xFF951D, 0xB45015, Type.HOT,
+        Type.NETHER),
+    VIBRANT_ALLOY("vibrantAlloy", () -> Materials.VibrantAlloy, 10, 3_200, 0xABDF24, 0xF7E870, Type.END, Type.HOT);
 
     public final String id;
     public final int defaultGrowth;
@@ -63,7 +73,7 @@ public enum CropType {
         this(id, null, tier, defaultGrowth, primaryColor, secondaryColor, likedBiomes);
     }
 
-    /** Field crops use stone soil and MV breeding and seed beds regardless of their processing voltage. */
+    /** Stone-grown field crops use an MV breeder and seed bed. */
     CropType(String id, Supplier<Materials> material, int tier, int defaultGrowth, int primaryColor, int secondaryColor,
         Type... likedBiomes) {
         this(
@@ -131,6 +141,15 @@ public enum CropType {
                     && Mods.TinkerConstruct.isModLoaded();
             case MANYULLYN:
                 return Mods.TinkerConstruct.isModLoaded();
+            case ENRICHED_FERTILIZER:
+                return Mods.Forestry.isModLoaded();
+            case FLUIX:
+            case CERTUS_QUARTZ:
+                return Mods.AppliedEnergistics2.isModLoaded();
+            case REDSTONE_ALLOY:
+            case ENERGETIC_ALLOY:
+            case VIBRANT_ALLOY:
+                return Mods.EnderIO.isModLoaded();
             default:
                 return true;
         }

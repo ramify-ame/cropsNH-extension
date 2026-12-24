@@ -36,6 +36,20 @@ final class CropSubSoils {
                 return soil.addBlock(block(Mods.ModIDs.THAUMCRAFT, "blockCrystal", 6));
             case MANYULLYN:
                 return soil.addBlock(block(Mods.ModIDs.TINKER_CONSTRUCT, "MetalBlock", 2));
+            case ENRICHED_FERTILIZER:
+                return soil.addBlock(block(Mods.ModIDs.FORESTRY, "resourceStorage", 0));
+            case FLUIX:
+                return soil.addBlock(block(Mods.ModIDs.APPLIED_ENERGISTICS2, "tile.BlockFluix", 0));
+            case CERTUS_QUARTZ:
+                return soil.addBlock(block(Mods.ModIDs.APPLIED_ENERGISTICS2, "tile.BlockQuartz", 0));
+            case RED_ALLOY:
+                return soil.addBlock(block(Mods.ModIDs.GREG_TECH, "gt.blockmetal6", 1));
+            case REDSTONE_ALLOY:
+                return soil.addBlock(enderAlloyBlock(3));
+            case ENERGETIC_ALLOY:
+                return soil.addBlock(enderAlloyBlock(1));
+            case VIBRANT_ALLOY:
+                return soil.addBlock(enderAlloyBlock(2));
             default:
                 return soil.addMaterial(type.material());
         }
@@ -47,6 +61,10 @@ final class CropSubSoils {
             soil.addBlock(new BlockWithMeta(extraBlock));
         }
         return soil;
+    }
+
+    private static BlockWithMeta enderAlloyBlock(int meta) {
+        return block(Mods.ModIDs.ENDER_I_O, "blockIngotStorage", meta);
     }
 
     private static BlockWithMeta block(String modId, String name, int meta) {

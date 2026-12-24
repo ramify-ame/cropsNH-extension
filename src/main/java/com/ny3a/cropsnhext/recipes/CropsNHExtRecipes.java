@@ -23,6 +23,7 @@ public final class CropsNHExtRecipes {
         FieldFlowerRecipes.registerDusts();
         IndustrialFlowerRecipes.register();
         FieldFlowerRecipes.registerLowVoltage();
+        TwoFlowerRecipes.register();
         CompressorRecipes.register();
         PlasmaForgeRecipes.register();
         if (Loader.isModLoaded(GTNL_MOD_ID)) {

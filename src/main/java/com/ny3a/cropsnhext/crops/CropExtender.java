@@ -1,7 +1,10 @@
 package com.ny3a.cropsnhext.crops;
 
 import static com.ny3a.cropsnhext.crops.CropType.ARSENIC;
+import static com.ny3a.cropsnhext.crops.CropType.CERTUS_QUARTZ;
 import static com.ny3a.cropsnhext.crops.CropType.CHROME;
+import static com.ny3a.cropsnhext.crops.CropType.ENRICHED_FERTILIZER;
+import static com.ny3a.cropsnhext.crops.CropType.FLUIX;
 import static com.ny3a.cropsnhext.crops.CropType.GAIA_SPIRIT;
 import static com.ny3a.cropsnhext.crops.CropType.GALLIUM;
 import static com.ny3a.cropsnhext.crops.CropType.KEVLAR;
@@ -31,6 +34,7 @@ public final class CropExtender {
         testCrop = new TestCrop(CropsNHExtItems.testFlower());
         CropRegistry.instance.register(testCrop);
         registerResourceCrops(infinityCatalyst);
+        AlloyCropRegistration.register();
     }
 
     /** Makes the test seed visible after CropsNH has generated its machine recipe listings. */
@@ -49,6 +53,9 @@ public final class CropExtender {
         registerCross(KNOWLEDGE, CropsNHCrops.Papyrus, CropsNHCrops.Hemp);
         registerCross(MYSTIC_ESSENCE, CropsNHCrops.ManaBean, CropsNHCrops.EssenceOreBerry);
         registerCross(MANYULLYN, CropsNHCrops.CobaltOreBerry, CropsNHCrops.ArditeOreBerry);
+        registerCross(ENRICHED_FERTILIZER, CropsNHCrops.Fertilia, CropsNHCrops.Withereed);
+        registerCross(FLUIX, CropsNHCrops.RedStraw, CropsNHCrops.Lazulia);
+        registerCross(CERTUS_QUARTZ, CropsNHCrops.EvilOre, CropsNHCrops.SandLily);
     }
 
     private static void registerCross(CropType type, ICropCard first, ICropCard second) {

@@ -2,7 +2,7 @@
     {
         "modid": "cropsnhext",
         "name": "CropsNH Extension",
-        "description": "Adds seventeen resource crops, seed breeding and flower processing recipes, and a test crop to CropsNH.",
+        "description": "Adds twenty-four resource crops, seed breeding and flower processing recipes, and a test crop to CropsNH.",
         "version": "${modVersion}",
         "mcversion": "${minecraftVersion}",
         "url": "",
