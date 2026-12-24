@@ -42,7 +42,7 @@ final class ResourceFlowerRecipes {
         addDust(CHROME);
         addDust(ARSENIC);
         addDust(GALLIUM);
-        if (Mods.Botania.isModLoaded()) {
+        if (TERRASTEEL.isEnabled()) {
             addBotaniaRecipes();
         }
         addAramidRecipes();

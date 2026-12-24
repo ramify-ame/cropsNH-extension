@@ -1,6 +1,7 @@
 package com.ny3a.cropsnhext.crops;
 
 import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
 
 import com.gtnewhorizon.cropsnh.api.BlockWithMeta;
 import com.gtnewhorizon.cropsnh.farming.requirements.SubSoilRequirement;
@@ -23,10 +24,18 @@ final class CropSubSoils {
             case GALLIUM:
                 return soil.addOreDict("block" + type.material().mName);
             case TERRASTEEL:
-                return soil.addBlock(new BlockWithMeta(GameRegistry.findBlock(Mods.ModIDs.BOTANIA, "storage"), 1));
+                return soil.addBlock(block(Mods.ModIDs.BOTANIA, "storage", 1));
             case GAIA_SPIRIT:
             case KEVLAR:
                 return soil.addBlock(new BlockWithMeta(GregTechAPI.sBlockFrames, type.material().mMetaItemSubID));
+            case PRISMATIC:
+                return soil.addBlock(block(Mods.ModIDs.BOTANIA, "livingrock", 0));
+            case KNOWLEDGE:
+                return soil.addBlock(new BlockWithMeta(Blocks.bookshelf, 0));
+            case MYSTIC_ESSENCE:
+                return soil.addBlock(block(Mods.ModIDs.THAUMCRAFT, "blockCrystal", 6));
+            case MANYULLYN:
+                return soil.addBlock(block(Mods.ModIDs.TINKER_CONSTRUCT, "MetalBlock", 2));
             default:
                 soil.addMaterial(type.material());
                 if (extraBlock != null) {
@@ -34,5 +43,9 @@ final class CropSubSoils {
                 }
                 return soil;
         }
+    }
+
+    private static BlockWithMeta block(String modId, String name, int meta) {
+        return new BlockWithMeta(GameRegistry.findBlock(modId, name), meta);
     }
 }

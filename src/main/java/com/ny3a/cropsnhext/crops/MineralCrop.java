@@ -7,7 +7,7 @@ import com.gtnewhorizon.cropsnh.farming.requirements.SubSoilRequirement;
 import com.gtnewhorizon.cropsnh.farming.requirements.growth.MachineOnlyGrowthRequirement;
 import com.ny3a.cropsnhext.crops.CropType.Cultivation;
 
-/** Shared mineral crop behavior with the growth duration fixed at registration. */
+/** Applies the registered soil, growth and duplication rules for each resource flower. */
 final class MineralCrop extends FlowerCrop {
 
     private static final MachineOnlyGrowthRequirement MACHINE_ONLY = new MachineOnlyGrowthRequirement();
@@ -28,7 +28,9 @@ final class MineralCrop extends FlowerCrop {
         if (type.cultivation != Cultivation.FIELD) {
             addGrowthRequirement(MACHINE_ONLY);
         }
-        addDuplicationCatalyst("dust" + type.material().mName, 1);
+        if (type.hasMaterial()) {
+            addDuplicationCatalyst("dust" + type.material().mName, 1);
+        }
     }
 
     /** Crop sticks cap growth at 1, while the seed generator rejects negative thresholds. */

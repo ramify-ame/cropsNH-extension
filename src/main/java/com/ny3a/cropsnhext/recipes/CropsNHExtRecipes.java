@@ -21,6 +21,7 @@ public final class CropsNHExtRecipes {
 
         new ChemicalReactorRecipes().register(flowerRecipes, dragonHeart);
         ResourceFlowerRecipes.register();
+        LowVoltageFlowerRecipes.register();
         CompressorRecipes.register();
         PlasmaForgeRecipes.register();
         if (Loader.isModLoaded(GTNL_MOD_ID)) {

@@ -29,7 +29,7 @@ public class CropDefinitionsTest {
     @Test
     public void resourceCropsKeepTheirRegistrationOrderGrowthSettingsAndCultivationModes() {
         CropType[] crops = CropType.values();
-        assertEquals(13, crops.length);
+        assertEquals(17, crops.length);
         assertCrop(crops[0], "neutronium", "flowerNeutronium", 15, 20_000, LuV, LuV);
         assertCrop(crops[1], "cosmicNeutronium", "flowerCosmicNeutronium", 15, 200_000, UV, UV);
         assertCrop(crops[2], "infinity", "flowerInfinity", 15, 200_000, UHV, UHV);
@@ -43,18 +43,35 @@ public class CropDefinitionsTest {
         assertCrop(crops[10], "terrasteel", "flowerTerrasteel", 13, 20_000, EV, EV);
         assertCrop(crops[11], "gaiaSpirit", "flowerGaiaSpirit", 14, 20_000, UV, LuV);
         assertCrop(crops[12], "kevlar", "flowerKevlar", 15, 20_000, UEV, UEV);
+        assertCrop(crops[13], "prismatic", "flowerPrismatic", 6, 1_200, MV, MV);
+        assertCrop(crops[14], "knowledge", "flowerKnowledge", 8, 2_000, MV, MV);
+        assertCrop(crops[15], "mysticEssence", "flowerMysticEssence", 7, 1_600, MV, MV);
+        assertCrop(crops[16], "manyullyn", "flowerManyullyn", 8, 2_000, MV, MV);
 
         assertEquals(EnumSet.range(CropType.NEUTRONIUM, CropType.BEDROCKIUM), cropsWith(Cultivation.BULK_BREEDING));
-        assertEquals(EnumSet.of(CropType.CHROME, CropType.ARSENIC, CropType.GALLIUM), cropsWith(Cultivation.FIELD));
+        assertEquals(
+            EnumSet.of(
+                CropType.CHROME,
+                CropType.ARSENIC,
+                CropType.GALLIUM,
+                CropType.PRISMATIC,
+                CropType.KNOWLEDGE,
+                CropType.MYSTIC_ESSENCE,
+                CropType.MANYULLYN),
+            cropsWith(Cultivation.FIELD));
         assertEquals(
             EnumSet.of(CropType.TERRASTEEL, CropType.GAIA_SPIRIT, CropType.KEVLAR),
             cropsWith(Cultivation.INDUSTRIAL));
 
         assertBiomes(cropsWith(Cultivation.BULK_BREEDING), Type.END, Type.DRY);
-        assertBiomes(cropsWith(Cultivation.FIELD), Type.HOT, Type.MOUNTAIN);
+        assertBiomes(EnumSet.range(CropType.CHROME, CropType.GALLIUM), Type.HOT, Type.MOUNTAIN);
         assertBiomes(EnumSet.of(CropType.TERRASTEEL), Type.MAGICAL, Type.FOREST);
         assertBiomes(EnumSet.of(CropType.GAIA_SPIRIT), Type.MAGICAL, Type.END);
         assertBiomes(EnumSet.of(CropType.KEVLAR), Type.DRY, Type.END);
+        assertBiomes(EnumSet.of(CropType.PRISMATIC), Type.MAGICAL, Type.LUSH);
+        assertBiomes(EnumSet.of(CropType.KNOWLEDGE), Type.MAGICAL, Type.WET);
+        assertBiomes(EnumSet.of(CropType.MYSTIC_ESSENCE), Type.MAGICAL, Type.FOREST);
+        assertBiomes(EnumSet.of(CropType.MANYULLYN), Type.HOT, Type.NETHER);
     }
 
     private static void assertBiomes(EnumSet<CropType> crops, Type first, Type second) {

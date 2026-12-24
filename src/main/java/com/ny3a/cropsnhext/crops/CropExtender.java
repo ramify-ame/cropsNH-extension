@@ -11,7 +11,11 @@ import static com.ny3a.cropsnhext.crops.CropType.GALLIUM;
 import static com.ny3a.cropsnhext.crops.CropType.INFINITY;
 import static com.ny3a.cropsnhext.crops.CropType.INFINITY_CATALYST;
 import static com.ny3a.cropsnhext.crops.CropType.KEVLAR;
+import static com.ny3a.cropsnhext.crops.CropType.KNOWLEDGE;
+import static com.ny3a.cropsnhext.crops.CropType.MANYULLYN;
+import static com.ny3a.cropsnhext.crops.CropType.MYSTIC_ESSENCE;
 import static com.ny3a.cropsnhext.crops.CropType.NEUTRONIUM;
+import static com.ny3a.cropsnhext.crops.CropType.PRISMATIC;
 import static com.ny3a.cropsnhext.crops.CropType.TERRASTEEL;
 
 import net.minecraft.block.Block;
@@ -75,15 +79,19 @@ public final class CropExtender {
         registerCross(CHROME, CropsNHCrops.RedStraw, CropsNHCrops.Rubyne);
         registerCross(ARSENIC, CropsNHCrops.Galvania, CropsNHCrops.Argentia);
         registerCross(GALLIUM, CropsNHCrops.Galvania, CropsNHCrops.Thiosulfine);
-        if (Mods.Botania.isModLoaded()) {
-            registerCross(TERRASTEEL, CropsNHCrops.Steeleafranks, CropsNHCrops.MagicalNightshade);
-            registerCross(GAIA_SPIRIT, CropsNHCrops.StarWart, CropsNHCrops.MagicalNightshade);
-        }
+        registerCross(TERRASTEEL, CropsNHCrops.Steeleafranks, CropsNHCrops.MagicalNightshade);
+        registerCross(GAIA_SPIRIT, CropsNHCrops.StarWart, CropsNHCrops.MagicalNightshade);
         registerCross(KEVLAR, CropsNHCrops.OilBerry, infinityCatalyst);
+        registerCross(PRISMATIC, CropsNHCrops.FloweringVine, CropsNHCrops.Papyrus);
+        registerCross(KNOWLEDGE, CropsNHCrops.Papyrus, CropsNHCrops.Hemp);
+        registerCross(MYSTIC_ESSENCE, CropsNHCrops.ManaBean, CropsNHCrops.EssenceOreBerry);
+        registerCross(MANYULLYN, CropsNHCrops.CobaltOreBerry, CropsNHCrops.ArditeOreBerry);
     }
 
     private static void registerCross(CropType type, ICropCard first, ICropCard second) {
-        CropBreeding.withSubSoil(registerCard(type), first, second);
+        if (type.isEnabled()) {
+            CropBreeding.withSubSoil(registerCard(type), first, second);
+        }
     }
 
     private static MineralCrop registerCard(CropType type) {

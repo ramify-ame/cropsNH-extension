@@ -7,18 +7,29 @@ import com.gtnewhorizon.cropsnh.api.ICropCard;
 import com.gtnewhorizon.cropsnh.farming.mutation.CropMutation;
 import com.gtnewhorizon.cropsnh.farming.requirements.breeding.MachineBreedingCatalystRequirement;
 
+import cpw.mods.fml.common.registry.GameRegistry;
+import gregtech.api.enums.Mods;
+
 /** Registers single sub-soil crosses and the original bulk breeding recipes. */
 final class CropBreeding {
 
     private static final int BLOCK_COUNT = 64;
+    private static final int KNOWLEDGE_FRAGMENT = 9;
 
     private CropBreeding() {}
 
-    /** CropsNH inherits the field sub-soil and consumes one matching item in the breeder. */
+    /** The breeder consumes one sub-soil block and any additional machine catalyst. */
     static void withSubSoil(MineralCrop child, ICropCard first, ICropCard second) {
         CropMutation mutation = new CropMutation(child, first, second);
         if (child.type.cultivation == CropType.Cultivation.INDUSTRIAL) {
             mutation.machineOnly();
+        }
+        if (child.type == CropType.KNOWLEDGE) {
+            ItemStack fragment = new ItemStack(
+                GameRegistry.findItem(Mods.ModIDs.THAUMCRAFT, "ItemResource"),
+                1,
+                KNOWLEDGE_FRAGMENT);
+            mutation.addRequirement(new MachineBreedingCatalystRequirement().addItem(fragment));
         }
         mutation.register();
     }

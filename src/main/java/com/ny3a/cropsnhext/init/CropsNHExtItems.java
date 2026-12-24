@@ -10,7 +10,6 @@ import com.ny3a.cropsnhext.CropsNHExt;
 import com.ny3a.cropsnhext.crops.CropType;
 
 import cpw.mods.fml.common.registry.GameRegistry;
-import gregtech.api.enums.Mods;
 
 public final class CropsNHExtItems {
 
@@ -23,7 +22,7 @@ public final class CropsNHExtItems {
     /** Keeps the test flower in its original slot after Bedrockium. */
     public static void init() {
         for (CropType crop : CropType.values()) {
-            if ((crop == CropType.TERRASTEEL || crop == CropType.GAIA_SPIRIT) && !Mods.Botania.isModLoaded()) {
+            if (!crop.isEnabled()) {
                 continue;
             }
             FLOWERS.put(crop, registerFlower(crop.flowerName()));

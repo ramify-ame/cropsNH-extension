@@ -18,6 +18,7 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 import com.gtnewhorizon.cropsnh.api.ISoilList;
 
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 
 /** Flower item order and fixed crop attributes. Registry objects are resolved only during registration. */
 public enum CropType {
@@ -43,7 +44,12 @@ public enum CropType {
     GAIA_SPIRIT("gaiaSpirit", () -> Materials.GaiaSpirit, 14, 20_000, UV, LuV, () -> stone, 0x58C4F5, 0x633AAC,
         Cultivation.INDUSTRIAL, Type.MAGICAL, Type.END),
     KEVLAR("kevlar", () -> Materials.Kevlar, 15, 20_000, UEV, UEV, () -> end, 0xEED953, 0xA47A1F,
-        Cultivation.INDUSTRIAL, Type.DRY, Type.END);
+        Cultivation.INDUSTRIAL, Type.DRY, Type.END),
+    PRISMATIC("prismatic", 6, 1_200, 0xF9578A, 0x4DB9FF, Type.MAGICAL, Type.LUSH),
+    KNOWLEDGE("knowledge", 8, 2_000, 0xE8B879, 0x924337, Type.MAGICAL, Type.WET),
+    MYSTIC_ESSENCE("mysticEssence", 7, 1_600, 0x53E9B9, 0x44449F, Type.MAGICAL, Type.FOREST),
+    MANYULLYN("manyullyn", () -> Materials.Manyullyn, 8, 2_000, MV, MV, () -> stone, 0x973EED, 0xEBC1FF,
+        Cultivation.FIELD, Type.HOT, Type.NETHER);
 
     enum Cultivation {
         BULK_BREEDING,
@@ -62,6 +68,21 @@ public enum CropType {
     final Type[] likedBiomes;
     private final Supplier<Materials> material;
     private final Supplier<ISoilList> soil;
+
+    CropType(String id, int tier, int defaultGrowth, int primaryColor, int secondaryColor, Type... likedBiomes) {
+        this(
+            id,
+            null,
+            tier,
+            defaultGrowth,
+            MV,
+            MV,
+            () -> stone,
+            primaryColor,
+            secondaryColor,
+            Cultivation.FIELD,
+            likedBiomes);
+    }
 
     CropType(String id, Supplier<Materials> material, int defaultGrowth, int breedingTier, int seedBedTier,
         Supplier<ISoilList> soil, int primaryColor, int secondaryColor) {
@@ -97,6 +118,30 @@ public enum CropType {
 
     public String flowerName() {
         return "flower" + Character.toUpperCase(id.charAt(0)) + id.substring(1);
+    }
+
+    /** Includes the mods that supply parents, sub-soils and processing outputs. */
+    public boolean isEnabled() {
+        switch (this) {
+            case TERRASTEEL:
+            case GAIA_SPIRIT:
+                return Mods.Botania.isModLoaded();
+            case PRISMATIC:
+                return Mods.Botania.isModLoaded() && Mods.BiomesOPlenty.isModLoaded();
+            case KNOWLEDGE:
+                return Mods.Thaumcraft.isModLoaded() && Mods.MagicBees.isModLoaded();
+            case MYSTIC_ESSENCE:
+                return Mods.Thaumcraft.isModLoaded() && Mods.MagicBees.isModLoaded()
+                    && Mods.TinkerConstruct.isModLoaded();
+            case MANYULLYN:
+                return Mods.TinkerConstruct.isModLoaded();
+            default:
+                return true;
+        }
+    }
+
+    boolean hasMaterial() {
+        return material != null;
     }
 
     public Materials material() {

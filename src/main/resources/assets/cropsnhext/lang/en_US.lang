@@ -12,6 +12,10 @@ cropsnh_crops.gallium=Gallium
 cropsnh_crops.terrasteel=Terrasteel
 cropsnh_crops.gaiaSpirit=Gaia Spirit
 cropsnh_crops.kevlar=Aramid
+cropsnh_crops.prismatic=Prismatic
+cropsnh_crops.knowledge=Knowledge
+cropsnh_crops.mysticEssence=Mystic Essence
+cropsnh_crops.manyullyn=Manyullyn
 
 cropsnh_growthReq.subSoil.cropsnhext:neutroniumUnder=Requires Neutronium sub-soil
 cropsnh_growthReq.subSoil.cropsnhext:cosmicNeutroniumUnder=Requires Cosmic Neutronium sub-soil
@@ -26,6 +30,10 @@ cropsnh_growthReq.subSoil.cropsnhext:galliumUnder=Requires a Gallium Block as su
 cropsnh_growthReq.subSoil.cropsnhext:terrasteelUnder=Requires a Terrasteel Block as sub-soil
 cropsnh_growthReq.subSoil.cropsnhext:gaiaSpiritUnder=Requires a Gaia Spirit Frame Box as sub-soil
 cropsnh_growthReq.subSoil.cropsnhext:kevlarUnder=Requires a Kevlar Frame Box as sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:prismaticUnder=Requires Livingrock as sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:knowledgeUnder=Requires a Bookshelf as sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:mysticEssenceUnder=Requires a Mixed Crystal Cluster as sub-soil
+cropsnh_growthReq.subSoil.cropsnhext:manyullynUnder=Requires a Manyullyn Block as sub-soil
 
 item.cropsnhext.flowerNeutronium.name=Neutronium Flower
 item.cropsnhext.flowerCosmicNeutronium.name=Cosmic Neutronium Flower
@@ -41,5 +49,9 @@ item.cropsnhext.flowerGallium.name=Gallium Flower
 item.cropsnhext.flowerTerrasteel.name=Terrasteel Flower
 item.cropsnhext.flowerGaiaSpirit.name=Gaia Spirit Flower
 item.cropsnhext.flowerKevlar.name=Aramid Flower
+item.cropsnhext.flowerPrismatic.name=Prismatic Flower
+item.cropsnhext.flowerKnowledge.name=Knowledge Flower
+item.cropsnhext.flowerMysticEssence.name=Mystic Essence Flower
+item.cropsnhext.flowerManyullyn.name=Manyullyn Flower
 
 tile.cropsnhext.blockInfinityCatalyst.name=Infinity Catalyst Block

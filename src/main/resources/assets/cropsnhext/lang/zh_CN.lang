@@ -12,6 +12,10 @@ cropsnh_crops.gallium=镓
 cropsnh_crops.terrasteel=泰拉钢
 cropsnh_crops.gaiaSpirit=盖亚魂
 cropsnh_crops.kevlar=芳纶
+cropsnh_crops.prismatic=万色
+cropsnh_crops.knowledge=知识
+cropsnh_crops.mysticEssence=神秘精华
+cropsnh_crops.manyullyn=玛玉灵
 
 cropsnh_growthReq.subSoil.cropsnhext:neutroniumUnder=需要中子素底土
 cropsnh_growthReq.subSoil.cropsnhext:cosmicNeutroniumUnder=需要宇宙中子素底土
@@ -26,6 +30,10 @@ cropsnh_growthReq.subSoil.cropsnhext:galliumUnder=需要镓块作为底土
 cropsnh_growthReq.subSoil.cropsnhext:terrasteelUnder=需要泰拉钢块作为底土
 cropsnh_growthReq.subSoil.cropsnhext:gaiaSpiritUnder=需要盖亚之魂框架作为底土
 cropsnh_growthReq.subSoil.cropsnhext:kevlarUnder=需要凯芙拉框架作为底土
+cropsnh_growthReq.subSoil.cropsnhext:prismaticUnder=需要活石作为底土
+cropsnh_growthReq.subSoil.cropsnhext:knowledgeUnder=需要书架作为底土
+cropsnh_growthReq.subSoil.cropsnhext:mysticEssenceUnder=需要复相魔晶作为底土
+cropsnh_growthReq.subSoil.cropsnhext:manyullynUnder=需要玛玉灵块作为底土
 
 item.cropsnhext.flowerNeutronium.name=中子花
 item.cropsnhext.flowerCosmicNeutronium.name=宇宙中子花
@@ -41,5 +49,9 @@ item.cropsnhext.flowerGallium.name=镓花
 item.cropsnhext.flowerTerrasteel.name=泰拉钢花
 item.cropsnhext.flowerGaiaSpirit.name=盖亚魂花
 item.cropsnhext.flowerKevlar.name=芳纶花
+item.cropsnhext.flowerPrismatic.name=万色花
+item.cropsnhext.flowerKnowledge.name=知识花
+item.cropsnhext.flowerMysticEssence.name=神秘精华花
+item.cropsnhext.flowerManyullyn.name=玛玉灵花
 
 tile.cropsnhext.blockInfinityCatalyst.name=无尽催化剂块
