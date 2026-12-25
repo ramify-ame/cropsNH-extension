@@ -23,7 +23,6 @@ A GTNH addon that adds resource crops to CropsNH.
 ### Features
 
 - Up to 24 resource crops with configurable growth points
-- The original seven crops still require 64 matching blocks in the Crop Breeder.
 - Optional GT Not Leisure recipes for the Shallow Chemical Coupling machine
 - Todo: Large Generating Seed Machine
 
@@ -91,8 +90,7 @@ Apache License 2.0
 
 ### 功能
 
-- 联动模组齐全时共有 24 种资源作物，均可单独配置生长点数
-- 原有七种作物在培育机中仍每次消耗 64 个对应方块
+- 共有 24 种资源作物，均可单独配置生长点数
 - 安装 GT Not Leisure 后可使用浅层化学耦合配方
 - Todo：大型种子生成机
 
