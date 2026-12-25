@@ -6,8 +6,6 @@ import static com.ny3a.cropsnhext.crops.CropType.GALLIUM;
 import static com.ny3a.cropsnhext.recipes.FlowerBatch.NO_CIRCUIT;
 import static gregtech.api.enums.TierEU.RECIPE_LV;
 import static gregtech.api.enums.TierEU.RECIPE_MV;
-import static gregtech.api.recipe.RecipeMaps.chemicalReactorRecipes;
-import static gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes;
 import static gregtech.api.util.GTRecipeConstants.UniversalChemical;
 
 import net.minecraft.item.Item;
@@ -48,7 +46,6 @@ final class FieldFlowerRecipes {
         }
     }
 
-    /** Explicit maps keep circuits 10 through 16 available in the large reactor. */
     private static void registerBatch(FieldFlowerBatch batch) {
         Item output = GameRegistry.findItem(batch.modId, batch.itemName);
         for (int variant = 0; variant < batch.variants; variant++) {
@@ -61,9 +58,7 @@ final class FieldFlowerRecipes {
             if (batch.waterLitres > 0) {
                 recipe.fluidInputs(Materials.Water.getFluid(batch.waterLitres));
             }
-            recipe.copy()
-                .addTo(chemicalReactorRecipes);
-            recipe.addTo(multiblockChemicalReactorRecipes);
+            ChemicalReactors.addToBoth(recipe);
         }
     }
 }

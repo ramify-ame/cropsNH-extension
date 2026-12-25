@@ -13,7 +13,7 @@ A GTNH addon that adds resource crops to CropsNH.
 
 | GTNH Version | Mod Version | Status | Download |
 |:------------:|:-----------:|:------:|:---------|
-| **2.9.3** | `1.0.57` | ✅ **Recommended** | [Latest](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.57) |
+| **2.9.3** | `1.0.6` | ✅ **Recommended** | [Latest](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.6) |
 | **2.9.2** | `1.0.41` | ❌ EOL | [1.0.41](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.41) |
 | **2.9.1** | `1.0.3` | ❌ EOL | [1.0.3](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.3) |
 | **2.9.0** | `1.0.2` | ❌ EOL | [1.0.2](https://github.com/ramify-ame/cropsNH-extension/releases/tag/1.0.2) |
@@ -79,7 +79,7 @@ Higher values grow slower. Restart the game to apply.
 ./gradlew build
 ```
 
-Replace the previous version in `mods/` with `build/libs/cropsnhext-1.0.57.jar`.
+Replace the previous version in `mods/` with `build/libs/cropsnhext-1.0.6.jar`.
 
 ### License
 
@@ -148,7 +148,7 @@ debug {
 ./gradlew build
 ```
 
-用 `build/libs/cropsnhext-1.0.57.jar` 替换 `mods/` 文件夹中的旧版本。
+用 `build/libs/cropsnhext-1.0.6.jar` 替换 `mods/` 文件夹中的旧版本。
 
 ### 许可
 
