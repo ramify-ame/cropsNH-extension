@@ -4,6 +4,7 @@ import com.ny3a.cropsnhext.blocks.CropsNHExtBlocks;
 import com.ny3a.cropsnhext.config.CropsNHExtConfig;
 import com.ny3a.cropsnhext.crops.CropExtender;
 import com.ny3a.cropsnhext.init.CropsNHExtItems;
+import com.ny3a.cropsnhext.integration.ForestryProduct;
 import com.ny3a.cropsnhext.recipes.CropsNHExtRecipes;
 
 import cpw.mods.fml.common.Mod;
@@ -29,6 +30,7 @@ public class CropsNHExt {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        ForestryProduct.init();
         CropsNHExtBlocks.init();
         CropsNHExtItems.init();
     }

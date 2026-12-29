@@ -1,6 +1,7 @@
 package com.ny3a.cropsnhext.crops;
 
 import static gregtech.api.enums.VoltageIndex.EV;
+import static gregtech.api.enums.VoltageIndex.HV;
 import static gregtech.api.enums.VoltageIndex.IV;
 import static gregtech.api.enums.VoltageIndex.LuV;
 import static gregtech.api.enums.VoltageIndex.MV;
@@ -8,6 +9,7 @@ import static gregtech.api.enums.VoltageIndex.UEV;
 import static gregtech.api.enums.VoltageIndex.UHV;
 import static gregtech.api.enums.VoltageIndex.UV;
 import static gregtech.api.enums.VoltageIndex.ZPM;
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 
 import java.awt.image.BufferedImage;
@@ -28,7 +30,7 @@ public class CropDefinitionsTest {
     @Test
     public void resourceCropsKeepTheirRegistrationOrderGrowthSettingsAndCultivationModes() {
         CropType[] crops = CropType.values();
-        assertEquals(24, crops.length);
+        assertEquals(34, crops.length);
         assertCrop(crops[0], "neutronium", "flowerNeutronium", 15, 20_000, LuV, LuV);
         assertCrop(crops[1], "cosmicNeutronium", "flowerCosmicNeutronium", 15, 200_000, UV, UV);
         assertCrop(crops[2], "infinity", "flowerInfinity", 15, 200_000, UHV, UHV);
@@ -53,23 +55,73 @@ public class CropDefinitionsTest {
         assertCrop(crops[21], "redstoneAlloy", "flowerRedstoneAlloy", 8, 2_000, MV, MV);
         assertCrop(crops[22], "energeticAlloy", "flowerEnergeticAlloy", 9, 2_400, MV, MV);
         assertCrop(crops[23], "vibrantAlloy", "flowerVibrantAlloy", 10, 3_200, MV, MV);
+        assertAppendedCrops(Arrays.copyOfRange(crops, 24, crops.length));
 
         EnumSet<CropType> withoutMaterial = EnumSet.allOf(CropType.class);
         withoutMaterial.removeIf(CropType::hasMaterial);
-        assertEquals(
-            EnumSet.of(CropType.PRISMATIC, CropType.KNOWLEDGE, CropType.MYSTIC_ESSENCE, CropType.ENRICHED_FERTILIZER),
-            withoutMaterial);
+        EnumSet<CropType> expected = EnumSet
+            .of(CropType.PRISMATIC, CropType.KNOWLEDGE, CropType.MYSTIC_ESSENCE, CropType.ENRICHED_FERTILIZER);
+        expected.addAll(EnumSet.range(CropType.HONEY, CropType.ROYAL_JELLY));
+        assertEquals(expected, withoutMaterial);
         assertCultivationModes();
         assertLikedBiomes();
+    }
+
+    private static void assertAppendedCrops(CropType[] crops) {
+        assertArrayEquals(
+            new String[] { "honey", "beeswax", "pollen", "propolis", "royalJelly", "magnesium", "darkSteel", "enderium",
+                "pyrotheum", "cryotheum" },
+            Arrays.stream(crops)
+                .map(crop -> crop.id)
+                .toArray());
+        assertArrayEquals(
+            new int[] { 6, 7, 7, 7, 9, 8, 10, 12, 10, 10 },
+            Arrays.stream(crops)
+                .mapToInt(crop -> crop.tier)
+                .toArray());
+        assertArrayEquals(
+            new int[] { 1_200, 1_600, 1_600, 1_800, 3_200, 2_000, 3_200, 8_000, 4_800, 4_800 },
+            Arrays.stream(crops)
+                .mapToInt(crop -> crop.defaultGrowth)
+                .toArray());
+        int[] machineTiers = { MV, MV, MV, MV, MV, MV, HV, EV, HV, HV };
+        assertArrayEquals(
+            machineTiers,
+            Arrays.stream(crops)
+                .mapToInt(crop -> crop.breedingTier)
+                .toArray());
+        assertArrayEquals(
+            machineTiers,
+            Arrays.stream(crops)
+                .mapToInt(crop -> crop.seedBedTier)
+                .toArray());
+        assertArrayEquals(
+            new Type[][] { { Type.LUSH, Type.PLAINS }, { Type.PLAINS, Type.FOREST }, { Type.PLAINS, Type.LUSH },
+                { Type.FOREST, Type.WET }, { Type.LUSH, Type.FOREST }, { Type.MOUNTAIN, Type.DRY },
+                { Type.NETHER, Type.DRY }, { Type.END, Type.MAGICAL }, { Type.HOT, Type.NETHER },
+                { Type.COLD, Type.SNOWY } },
+            Arrays.stream(crops)
+                .map(crop -> crop.likedBiomes)
+                .toArray(Type[][]::new));
     }
 
     private static void assertCultivationModes() {
         assertEquals(EnumSet.range(CropType.NEUTRONIUM, CropType.BEDROCKIUM), cropsWith(Cultivation.BULK_BREEDING));
         EnumSet<CropType> fieldCrops = EnumSet.range(CropType.CHROME, CropType.GALLIUM);
         fieldCrops.addAll(EnumSet.range(CropType.PRISMATIC, CropType.VIBRANT_ALLOY));
+        fieldCrops.addAll(EnumSet.range(CropType.HONEY, CropType.PROPOLIS));
+        fieldCrops.add(CropType.MAGNESIUM);
+        fieldCrops.add(CropType.DARK_STEEL);
         assertEquals(fieldCrops, cropsWith(Cultivation.FIELD));
         assertEquals(
-            EnumSet.of(CropType.TERRASTEEL, CropType.GAIA_SPIRIT, CropType.KEVLAR),
+            EnumSet.of(
+                CropType.TERRASTEEL,
+                CropType.GAIA_SPIRIT,
+                CropType.KEVLAR,
+                CropType.ROYAL_JELLY,
+                CropType.ENDERIUM,
+                CropType.PYROTHEUM,
+                CropType.CRYOTHEUM),
             cropsWith(Cultivation.INDUSTRIAL));
     }
 

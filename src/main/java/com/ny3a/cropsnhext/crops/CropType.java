@@ -2,8 +2,10 @@ package com.ny3a.cropsnhext.crops;
 
 import static com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes.end;
 import static com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes.farmland;
+import static com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes.netherrack;
 import static com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes.stone;
 import static gregtech.api.enums.VoltageIndex.EV;
+import static gregtech.api.enums.VoltageIndex.HV;
 import static gregtech.api.enums.VoltageIndex.IV;
 import static gregtech.api.enums.VoltageIndex.LuV;
 import static gregtech.api.enums.VoltageIndex.MV;
@@ -17,6 +19,7 @@ import java.util.function.Supplier;
 import net.minecraftforge.common.BiomeDictionary.Type;
 
 import com.gtnewhorizon.cropsnh.api.ISoilList;
+import com.ny3a.cropsnhext.integration.ForestryProduct;
 
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
@@ -55,10 +58,31 @@ public enum CropType {
     REDSTONE_ALLOY("redstoneAlloy", () -> Materials.RedstoneAlloy, 8, 2_000, 0xFF4836, 0xFFAF84, Type.PLAINS, Type.HOT),
     ENERGETIC_ALLOY("energeticAlloy", () -> Materials.EnergeticAlloy, 9, 2_400, 0xFF951D, 0xB45015, Type.HOT,
         Type.NETHER),
-    VIBRANT_ALLOY("vibrantAlloy", () -> Materials.VibrantAlloy, 10, 3_200, 0xABDF24, 0xF7E870, Type.END, Type.HOT);
+    VIBRANT_ALLOY("vibrantAlloy", () -> Materials.VibrantAlloy, 10, 3_200, 0xABDF24, 0xF7E870, Type.END, Type.HOT),
+
+    HONEY("honey", ForestryProduct.HONEY_DROP, 6, 1_200, 0xE09B15, 0xFFF3A0, Cultivation.FIELD, Type.LUSH, Type.PLAINS),
+    BEESWAX("beeswax", ForestryProduct.BEESWAX, 7, 1_600, 0xD18C29, 0xFFE08C, Cultivation.FIELD, Type.PLAINS,
+        Type.FOREST),
+    POLLEN("pollen", ForestryProduct.POLLEN, 7, 1_600, 0xC19624, 0xFFF45B, Cultivation.FIELD, Type.PLAINS, Type.LUSH),
+    PROPOLIS("propolis", ForestryProduct.PROPOLIS, 7, 1_800, 0x884923, 0xEDAD5A, Cultivation.FIELD, Type.FOREST,
+        Type.WET),
+    ROYAL_JELLY("royalJelly", ForestryProduct.ROYAL_JELLY, 9, 3_200, 0xE2AA3B, 0xFFF4BE, Cultivation.INDUSTRIAL,
+        Type.LUSH, Type.FOREST),
+
+    MAGNESIUM("magnesium", () -> Materials.Magnesium, 8, 2_000, 0xA9AEB8, 0xFFF0E9, Type.MOUNTAIN, Type.DRY),
+    DARK_STEEL("darkSteel", () -> Materials.DarkSteel, 10, 3_200, HV, HV, () -> stone, 0x4E405E, 0xAC91C7,
+        Cultivation.FIELD, Type.NETHER, Type.DRY),
+    ENDERIUM("enderium", () -> Materials.Enderium, 12, 8_000, EV, EV, () -> end, 0x266F72, 0x77F4CB,
+        Cultivation.INDUSTRIAL, Type.END, Type.MAGICAL),
+
+    PYROTHEUM("pyrotheum", () -> Materials.Pyrotheum, 10, 4_800, HV, HV, () -> netherrack, 0xE84D13, 0xFFCD4B,
+        Cultivation.INDUSTRIAL, Type.HOT, Type.NETHER),
+    CRYOTHEUM("cryotheum", () -> Materials.Cryotheum, 10, 4_800, HV, HV, () -> stone, 0x147DB4, 0xBDF6FF,
+        Cultivation.INDUSTRIAL, Type.COLD, Type.SNOWY);
 
     public final String id;
     public final int defaultGrowth;
+    public final ForestryProduct apiaryProduct;
     final int tier;
     final int breedingTier;
     final int seedBedTier;
@@ -109,8 +133,45 @@ public enum CropType {
 
     CropType(String id, Supplier<Materials> material, int tier, int defaultGrowth, int breedingTier, int seedBedTier,
         Supplier<ISoilList> soil, int primaryColor, int secondaryColor, Cultivation cultivation, Type... likedBiomes) {
+        this(
+            id,
+            material,
+            null,
+            tier,
+            defaultGrowth,
+            breedingTier,
+            seedBedTier,
+            soil,
+            primaryColor,
+            secondaryColor,
+            cultivation,
+            likedBiomes);
+    }
+
+    /** Apiary flowers share farmland and MV machines, including the industrial Royal Jelly crop. */
+    CropType(String id, ForestryProduct product, int tier, int defaultGrowth, int primaryColor, int secondaryColor,
+        Cultivation cultivation, Type... likedBiomes) {
+        this(
+            id,
+            null,
+            product,
+            tier,
+            defaultGrowth,
+            MV,
+            MV,
+            () -> farmland,
+            primaryColor,
+            secondaryColor,
+            cultivation,
+            likedBiomes);
+    }
+
+    CropType(String id, Supplier<Materials> material, ForestryProduct apiaryProduct, int tier, int defaultGrowth,
+        int breedingTier, int seedBedTier, Supplier<ISoilList> soil, int primaryColor, int secondaryColor,
+        Cultivation cultivation, Type... likedBiomes) {
         this.id = id;
         this.material = material;
+        this.apiaryProduct = apiaryProduct;
         this.tier = tier;
         this.defaultGrowth = defaultGrowth;
         this.breedingTier = breedingTier;
@@ -128,8 +189,12 @@ public enum CropType {
 
     /** Includes the mods that supply parents, sub-soils and processing outputs. */
     public boolean isEnabled() {
+        if (apiaryProduct != null) {
+            return ForestryProduct.isAvailable();
+        }
         switch (this) {
             case TERRASTEEL:
+                return Mods.Botania.isModLoaded() && Mods.TwilightForest.isModLoaded();
             case GAIA_SPIRIT:
                 return Mods.Botania.isModLoaded();
             case PRISMATIC:
@@ -149,6 +214,8 @@ public enum CropType {
             case REDSTONE_ALLOY:
             case ENERGETIC_ALLOY:
             case VIBRANT_ALLOY:
+            case DARK_STEEL:
+            case ENDERIUM:
                 return Mods.EnderIO.isModLoaded();
             default:
                 return true;

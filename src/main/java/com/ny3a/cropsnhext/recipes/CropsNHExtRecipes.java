@@ -24,6 +24,8 @@ public final class CropsNHExtRecipes {
         IndustrialFlowerRecipes.register();
         FieldFlowerRecipes.registerLowVoltage();
         TwoFlowerRecipes.register();
+        ApiaryFlowerRecipes.register();
+        ThermalFlowerRecipes.register();
         HarvestDustRecipes.register();
         CompressorRecipes.register();
         PlasmaForgeRecipes.register();

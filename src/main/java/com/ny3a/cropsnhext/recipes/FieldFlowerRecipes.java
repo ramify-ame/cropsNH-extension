@@ -3,6 +3,7 @@ package com.ny3a.cropsnhext.recipes;
 import static com.ny3a.cropsnhext.crops.CropType.ARSENIC;
 import static com.ny3a.cropsnhext.crops.CropType.CHROME;
 import static com.ny3a.cropsnhext.crops.CropType.GALLIUM;
+import static com.ny3a.cropsnhext.crops.CropType.MAGNESIUM;
 import static com.ny3a.cropsnhext.recipes.FlowerBatch.NO_CIRCUIT;
 import static gregtech.api.enums.TierEU.RECIPE_LV;
 import static gregtech.api.enums.TierEU.RECIPE_MV;
@@ -28,6 +29,7 @@ final class FieldFlowerRecipes {
         addDust(CHROME);
         addDust(ARSENIC);
         addDust(GALLIUM);
+        addDust(MAGNESIUM);
     }
 
     private static void addDust(CropType crop) {

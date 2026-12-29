@@ -23,7 +23,7 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
 import gregtech.api.util.GTRecipeBuilder;
 
-/** Processes industrial flowers exclusively in the large chemical reactor. */
+/** Processes Terrasteel, Gaia Spirit and Aramid exclusively in the large chemical reactor. */
 final class IndustrialFlowerRecipes {
 
     private static final int TERRASTEEL_NUGGET = 18;

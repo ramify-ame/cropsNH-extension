@@ -14,6 +14,8 @@ import static com.ny3a.cropsnhext.crops.CropType.MYSTIC_ESSENCE;
 import static com.ny3a.cropsnhext.crops.CropType.PRISMATIC;
 import static com.ny3a.cropsnhext.crops.CropType.TERRASTEEL;
 
+import java.util.EnumMap;
+
 import com.gtnewhorizon.cropsnh.api.CropsNHCrops;
 import com.gtnewhorizon.cropsnh.api.ICropCard;
 import com.gtnewhorizon.cropsnh.farming.registries.CropRegistry;
@@ -34,7 +36,10 @@ public final class CropExtender {
         testCrop = new TestCrop(CropsNHExtItems.testFlower());
         CropRegistry.instance.register(testCrop);
         registerResourceCrops(infinityCatalyst);
-        AlloyCropRegistration.register();
+        EnumMap<CropType, MineralCrop> alloyParents = AlloyCropRegistration.register();
+        ApiaryCropRegistration.register();
+        MetalCropRegistration.register(alloyParents);
+        ThermalCropRegistration.register();
     }
 
     /** Makes the test seed visible after CropsNH has generated its machine recipe listings. */

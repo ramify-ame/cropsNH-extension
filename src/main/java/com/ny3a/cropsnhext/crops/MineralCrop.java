@@ -28,6 +28,8 @@ final class MineralCrop extends FlowerCrop {
         }
         if (type.hasMaterial()) {
             addDuplicationCatalyst("dust" + type.material().mName, 1);
+        } else if (type.apiaryProduct != null) {
+            addDuplicationCatalyst(type.apiaryProduct.stack(1));
         }
     }
 

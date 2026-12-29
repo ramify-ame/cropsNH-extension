@@ -10,7 +10,7 @@ import com.gtnewhorizon.cropsnh.farming.requirements.breeding.MachineBreedingCat
 import cpw.mods.fml.common.registry.GameRegistry;
 import gregtech.api.enums.Mods;
 
-/** Registers single sub-soil crosses and the original bulk breeding recipes. */
+/** Keeps machine costs separate from the sub-soil required for growing a crop. */
 final class CropBreeding {
 
     private static final int BLOCK_COUNT = 64;
@@ -25,31 +25,41 @@ final class CropBreeding {
 
     /** The breeder inherits one sub-soil block and consumes an extra fragment for Knowledge. */
     static void withSubSoil(MineralCrop child, ICropCard first, ICropCard second) {
-        CropMutation mutation = cross(child, first, second);
         if (child.type == CropType.KNOWLEDGE) {
             ItemStack fragment = new ItemStack(
                 GameRegistry.findItem(Mods.ModIDs.THAUMCRAFT, "ItemResource"),
                 1,
                 KNOWLEDGE_FRAGMENT);
-            mutation.addRequirement(new MachineBreedingCatalystRequirement().addItem(fragment));
+            withSubSoilAndSample(child, first, second, fragment);
+            return;
         }
-        mutation.register();
+        cross(child, first, second).register();
+    }
+
+    /** The sample and the inherited sub-soil occupy separate breeder inputs. */
+    static void withSubSoilAndSample(MineralCrop child, ICropCard first, ICropCard second, ItemStack sample) {
+        cross(child, first, second).addRequirement(new MachineBreedingCatalystRequirement().addItem(sample))
+            .register();
+    }
+
+    /** Uses a specific stack in place of the inherited breeder input, leaving the crop card intact. */
+    static void withSubSoilReplacement(MineralCrop child, ICropCard first, ICropCard second, ItemStack replacement) {
+        replaceSubSoil(cross(child, first, second), new MachineBreedingCatalystRequirement().addItem(replacement));
     }
 
     static void withMaterial(MineralCrop child, ICropCard first, ICropCard second) {
         String oreName = "block" + child.type.material().mName;
-        registerBulk(
+        replaceSubSoil(
             cross(child, first, second),
             new MachineBreedingCatalystRequirement().addOreDict(oreName, BLOCK_COUNT));
     }
 
     static void withBlock(MineralCrop child, ICropCard first, ICropCard second, Block block, int meta) {
         ItemStack stack = new ItemStack(block, BLOCK_COUNT, meta);
-        registerBulk(cross(child, first, second), new MachineBreedingCatalystRequirement().addItem(stack));
+        withSubSoilReplacement(child, first, second, stack);
     }
 
-    /** Bulk crosses replace the inherited block cost while leaving the crop's growth requirement intact. */
-    private static void registerBulk(CropMutation mutation, MachineBreedingCatalystRequirement cost) {
+    private static void replaceSubSoil(CropMutation mutation, MachineBreedingCatalystRequirement cost) {
         mutation.removeExistingSubSoilRequirements()
             .addRequirement(cost)
             .register();

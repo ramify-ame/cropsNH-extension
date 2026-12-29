@@ -37,6 +37,7 @@ final class CropSubSoils {
             case MANYULLYN:
                 return soil.addBlock(block(Mods.ModIDs.TINKER_CONSTRUCT, "MetalBlock", 2));
             case ENRICHED_FERTILIZER:
+            case BEESWAX:
                 return soil.addBlock(block(Mods.ModIDs.FORESTRY, "resourceStorage", 0));
             case FLUIX:
                 return soil.addBlock(block(Mods.ModIDs.APPLIED_ENERGISTICS2, "tile.BlockFluix", 0));
@@ -50,6 +51,24 @@ final class CropSubSoils {
                 return soil.addBlock(enderAlloyBlock(1));
             case VIBRANT_ALLOY:
                 return soil.addBlock(enderAlloyBlock(2));
+            case HONEY:
+                return soil.addBlock(new BlockWithMeta(Blocks.hay_block, 0));
+            case POLLEN:
+                return soil.addBlock(new BlockWithMeta(Blocks.wool, 4));
+            case PROPOLIS:
+                return soil.addBlock(new BlockWithMeta(Blocks.planks, 0));
+            case ROYAL_JELLY:
+                return soil.addBlock(new BlockWithMeta(Blocks.gold_block, 0));
+            case MAGNESIUM:
+                return soil.addBlock(block(Mods.ModIDs.GREG_TECH, "gt.blockmetal4", 5));
+            case DARK_STEEL:
+                return soil.addBlock(enderAlloyBlock(6));
+            case ENDERIUM:
+                return soil.addBlock(block(Mods.ModIDs.GREG_TECH, "gt.blockmetal3", 1));
+            case PYROTHEUM:
+                return soil.addBlock(new BlockWithMeta(Blocks.obsidian, 0));
+            case CRYOTHEUM:
+                return soil.addBlock(new BlockWithMeta(Blocks.packed_ice, 0));
             default:
                 return soil.addMaterial(type.material());
         }

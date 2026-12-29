@@ -2,13 +2,13 @@
     {
         "modid": "cropsnhext",
         "name": "CropsNH Extension",
-        "description": "Adds twenty-four resource crops, seed breeding and flower processing recipes, and a test crop to CropsNH.",
+        "description": "Adds up to 34 resource crops, one test crop, directed breeding and flower processing recipes to CropsNH.",
         "version": "${modVersion}",
         "mcversion": "${minecraftVersion}",
         "url": "",
         "updateUrl": "",
         "authorList": ["ny3a"],
-        "credits": "",
+        "credits": "Crop concepts and silhouettes inspired by CropsNH-ExtraCrops by WAP2080560553. The corresponding artwork was drawn independently for CropsNH Extension.",
         "logoFile": "",
         "dependencies": [
             "cropsnh",
